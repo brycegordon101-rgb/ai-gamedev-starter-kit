@@ -39,7 +39,7 @@ Markdown (`.md`) is plain text with simple formatting marks. Read either brief o
 
 Start with the 10 essentials. Skip any question. Keep your copy private and give it to your assistant. If you leave the first step blank, the assistant should write a plan and wait for your approval before editing files.
 
-**Optional fill-in forms.** GitHub shows HTML as code. Download the [incremental or idle form](templates/Incremental_Game_Brief.html) or [roguelike or roguelite form](templates/Roguelike_Game_Brief.html) and open the file in a browser. Use **Save editable copy** before closing. The forms do not autosave. Open **Review & export**, then choose **Save brief (.md)** or **Copy brief** to share your answers with your assistant.
+**Optional fill-in forms.** Open the [incremental or idle form](https://brycegordon101-rgb.github.io/ai-gamedev-starter-kit/templates/Incremental_Game_Brief.html) or [roguelike or roguelite form](https://brycegordon101-rgb.github.io/ai-gamedev-starter-kit/templates/Roguelike_Game_Brief.html) in your browser. Your answers stay in your browser and are not sent anywhere. To work offline, download the [incremental or idle file](templates/Incremental_Game_Brief.html) or [roguelike or roguelite file](templates/Roguelike_Game_Brief.html) and open it. GitHub shows those files as code. Use **Save editable copy** before closing. The forms do not autosave. Open **Review & export**, then choose **Save brief (.md)** or **Copy brief** to share your answers with your assistant.
 
 ## What was tested
 
