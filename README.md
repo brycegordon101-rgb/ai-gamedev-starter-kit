@@ -1,5 +1,9 @@
 # AI Game Dev Starter Kit
 
+![AI Game Dev Starter Kit — From idea to playable game](images/ai-gamedev-social.jpg)
+
+[Visit the website](https://brycegordon101-rgb.github.io/ai-gamedev-starter-kit/) · [Get started](#start-here) · [Game briefs](#after-setup) · [Testing status](TESTING.md)
+
 Make your first game with AI, even if you have never made one. Paste one message into Claude Code or Codex. It asks what you want to make, sets up free tools and gets you ready to start your own game.
 
 ## Start here
@@ -50,7 +54,7 @@ Choose **Review & export → Copy brief** and paste it into the chat. Use **Save
 
 ## Good to know
 
-This is new. Test sessions have followed it as far as the plan, but nobody has completed a full setup on a fresh PC yet. The individual tools were checked on one Windows 11 PC in December 2026. It is shared as is, without support. Read the plan before you say yes.
+This is new. Test sessions have followed it as far as the plan, but nobody has completed a full setup on a fresh PC yet. The individual tools were checked on one Windows 11 PC in December 2026. It is shared as is, without support. Read the plan before you say yes. See the [testing matrix](TESTING.md) for what remains unverified, or [contribute a test report](CONTRIBUTING.md).
 
 ## For AI assistants
 
@@ -67,3 +71,4 @@ Follow [START_HERE.md](START_HERE.md). Read the actual file, not a web summary: 
 - [Example tool record](templates/tools.example.json)
 
 The [MIT licence](LICENSE) covers this kit. It doesn’t cover The False Catalogue or its screenshot. Linked tools keep their own licences.
+
