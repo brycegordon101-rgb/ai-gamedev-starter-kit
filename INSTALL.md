@@ -1,12 +1,16 @@
-# One-time Windows setup
+# Advanced Windows setup
 
-**Read this guide before giving it to an AI.** Setup can install programs, run third-party code and edit instructions for future sessions. Review the [tool list](TOOLS.md) and pick a setup. You can skip installation entirely and give [WORKFLOW.md](WORKFLOW.md) to an assistant for one project.
+<a id="one-time-windows-setup"></a>
+
+**First time here?** Paste the [README message](README.md) into your local assistant. It follows the [first setup](START_HERE.md).
+
+Use this guide if you want to choose individual tools, connections or tests. This separate route uses a disposable test project. Setup can install programs, run third-party code and edit instructions for future sessions. Review the [tool list](TOOLS.md) or give [WORKFLOW.md](WORKFLOW.md) to an assistant for one project without installing anything.
 
 ## Before you start
 
 Use an assistant app (a client) on the PC you want to set up. If needed, get [Claude Code from Anthropic](https://code.claude.com/docs/en/setup) or [Codex from OpenAI](https://github.com/openai/codex). For the combined setup, you can start in Claude Code. Sign in privately using existing authorized access. Setup cannot create an account or authorize payment. Never paste sign-in codes or keys in chat.
 
-Open a local session. Attach the downloaded install guide, workflow, public tool list and your chosen setup guide, or point the client to their folder. Keep your private inventory separate.
+Open a local session. Give the assistant the GitHub link or a downloaded copy of the kit. It should read the full files, not a web summary, and stop if a required file cannot be read. Keep your private inventory separate.
 
 ### A few useful terms
 
@@ -29,20 +33,36 @@ Choose [Claude and Codex](setups/claude-and-codex.md), [Claude only](setups/clau
 
 If you choose project-only instructions, name the destination project or starter folder. Keep those instructions outside the downloaded kit. Replace the brackets in this prompt. Skip anything you don't want.
 
-> Read INSTALL.md once, WORKFLOW.md, TOOLS.md and the chosen setup guide. My setup is [choice]. My tools are [selection]. Automatic instructions are [user / project / off]. Start with local, read-only checks. Propose changes and tests. Wait for my approval before making changes, downloading, running setup commands, testing connections or delegating. Then install and verify only that selection on this PC. Make secret-free backups before each edit. Keep all local records private. Spend zero money and zero credits. Do not start a real game.
+> Read INSTALL.md once, WORKFLOW.md, TOOLS.md and the chosen setup guide. My setup is [choice]. My tools are [selection]. Automatic instructions are [user / project / off]. Start with read-only checks. You may read the public kit and publisher details online, including download sizes. Propose changes and tests. Wait for my approval before making changes, downloading software, running setup commands, testing connections or delegating. Then install and verify only that selection on this PC. Make secret-free backups before each edit. Keep all local records private. Spend zero money and zero credits. Use disposable tests only.
 
-The rest of this guide is for the assistant. For an unclear or inspection-only selection, report findings in chat and stop before any changes. Never register this installer as a startup rule.
+The rest of this guide is for the assistant. For an unclear or inspection-only selection, report findings in chat and stop before any changes. On other systems, explain that this setup needs Windows and stop. Never register this installer as a startup rule.
 
 ## 1. Inspect the local environment
 
-**Keep inspection local and read-only.** Read file metadata, version information and non-secret settings. Do not launch apps, run installers or setup commands, contact services, test connections, delegate, download or write anything. Skip any check that could have these effects. Leave credentials and account data alone.
+Start with the [shell check](#powershell-on-windows). Complete the [merge review](#plan-the-instruction-merge) before presenting the plan.
+
+**Keep inspection read-only.** Check local file details, versions, earlier toolkit records and non-secret settings. You may read the public kit and official publisher pages, release listings and file sizes online without saving files or sending private data. Respect any stricter offline request. Do not launch apps, run installers or setup commands, test connections, delegate, download software or write files. Leave credentials and account data alone.
 
 - Confirm the session reaches the intended PC. If it runs in a remote sandbox, explain the limitation and stop before installing. Identify native Windows or Windows Subsystem for Linux (WSL). Prefer native Windows for editors and graphics. Verify paths in the shell that will actually run them.
 - Check Windows compatibility, processor architecture, graphics processor (GPU), video memory, disk space, shell, existing editors, runtimes, command paths, relevant settings and skills. Reuse working installations. Preserve project versions, user work, account settings and authentication stores.
-- Check the chosen [setup](README.md#choose-your-setup) against local program paths and installed plugin records. Mark anything that needs a live test as pending.
+- Check the chosen [setup](README.md#advanced) against local program paths and installed plugin records. Mark anything that needs a live test as pending.
 - **Budget is zero.** Use only existing access that fits that limit. No subscriptions, trials, purchases, paid plugins, metered calls, credit jobs, paid hosting, top-ups, uploads or new accounts. Skip tasks that would incur a charge. No camera, microphone, streaming setup or unrelated tools. Tripo and Spine are optional. Never assume access to either.
 
-**Stop for approval.** List proposed changes, backups, tests and any external calls or delegated work. Include known download contents and sizes. If details are missing, ask to check publisher information first. That permission covers research only. Wait for explicit approval of the relevant actions before continuing. For inspection only, stop here.
+### PowerShell on Windows
+
+Check `$ExecutionContext.SessionState.LanguageMode` first. If it fails or isn’t `FullLanguage`, use only allowed checks and the [manual Godot route](#portable-godot-on-windows). Never change [language restrictions](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes?view=powershell-5.1). For public lookups in Windows PowerShell 5.1 use [`Invoke-WebRequest -UseBasicParsing`](https://support.microsoft.com/en-us/servicing/os/windows/2025/12/powershell-5-1-invoke-webrequest-preventing-script-execution-from-web-content). Read responses in memory. Never execute them.
+
+### Plan the instruction merge
+
+Before asking for approval, resolve the exact private toolkit and starter paths. For project rules, choose an unused private folder or identify an existing starter from its records and contents. Show the exact destination and get approval for reuse in the plan. For advanced setup only, the user can name another project. Never target the kit or assume the current folder is the project.
+
+1. Compare existing `WORKFLOW.md`, `tools.json` and `TOOLS.md` with the proposed changes. Check for invalid data, duplicate keys and interrupted edits. Preserve custom rules and notes. Never replace a customized workflow wholesale.
+2. For automatic rules inspect active profile and project instructions, inherited rules, marker pairs, [Claude imports](https://code.claude.com/docs/en/memory) and [Codex overrides](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Follow relevant imports relative to their files. Check which files each client actually loads. Never expose private contents.
+3. Show one specific merge in the plan. Name the files, block to keep or change, any missing import and how conflicts will be handled. Reuse equivalent rules. Preserve unrelated text and existing imports. If markers are broken, repeated or conflicting, propose a targeted repair or leave registration pending. Recheck before writing. Carry out the approved merge once. Stop if the files changed or a new conflict appears.
+
+### Get approval
+
+Present one plan covering changes, folders, instruction files, backups, tests and any external calls or delegated work. Include official sources, versions, contents, current download sizes, disk needs, expected Windows prompts and zero setup cost. Defer unverifiable downloads. Wait for explicit approval. Ask again before expanding scope. The user handles sign-ins and Windows prompts. For inspection only, stop here.
 
 ## 2. Protect files before changing anything
 
@@ -84,9 +104,90 @@ Use the public [TOOLS.md](TOOLS.md) for publisher and repository links. A reposi
 | --- | --- |
 | Git and Git LFS | Check both versions if selected. Configure large file storage only for a project that needs it. No history migration, uploads or remote fees. |
 | Python and Node.js | Preserve existing versions. Test Python and pip, then Node, npm and npx as applicable. Use separate Python virtual environments (private package folders) and local Node dependencies. Check the active versions inside each. |
-| [Godot](https://godotengine.org/download/windows/) | Choose the standard editor for GDScript. Use the .NET edition only for C# needs. Record the console executable, the program that prints messages to a terminal. Match the exact templates under **Editor → Manage Export Templates**. Check import, then use **Project → Export** to prepare a Windows preset. |
+| [Godot](https://godotengine.org/download/windows/) | For standard Godot, follow the [portable install and checksum steps](#portable-godot-on-windows). Use the .NET edition only for C# needs. Record the console executable, the program that prints messages to a terminal. Match the exact templates under **Editor → Manage Export Templates**. Check import, then use **Project → Export** to prepare a Windows preset. |
 | GUT and GDScript Toolkit | Cache a compatible GUT 9.x release for Godot 4. Put `addons/gut` in the test project. Test success, intentional failure and restored success. Install `gdtoolkit` separately. Check good and bad examples with `gdlint` and `gdformat --check`. Avoid bulk edits. |
 | FFmpeg and FFprobe | Choose a Windows build linked by FFmpeg. Verify both programs. Make a short test tone and check duration, channels and sample rate. |
+
+### Portable Godot on Windows
+
+After approval, check the editor and export templates separately. Reuse trusted matching copies wherever installed. Check version, standard edition and processor. Keep a different or incomplete installation untouched. Plan a separate location or a backed-up repair before proceeding. Skip an unused component. For [self-contained editors](https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html) use the editor’s `editor_data\export_templates` folder.
+
+For [4.8 stable release files](https://github.com/godotengine/godot/releases/expanded_assets/4.8-stable), find each exact name and copy the 64 characters after `sha256:`. SHA-256 is a file fingerprint. These examples apply only to standard 4.8 on Windows x64.
+
+| File | SHA-256 |
+| --- | --- |
+| `Godot_v4.8-stable_win64.exe.zip` | `a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001` |
+| `Godot_v4.8-stable_export_templates.tpz` | `b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78` |
+
+For another [release](https://github.com/godotengine/godot/releases), use its own filenames and hashes. Download only missing archives into a fresh private folder. Verify the fingerprints before extraction. For x64 check `windows_debug_x86_64.exe` and `windows_release_x86_64.exe` right beside `version.txt`. For other supported targets use [the matching processor suffix](https://github.com/godotengine/godot/blob/4.8-stable/platform/windows/export/export_plugin.cpp), such as `arm64` or `x86_32`, for both files and the export preset.
+
+**Restricted shell or extraction blocked?** Leave policy intact. Use Windows **Extract All** for a verified editor ZIP in a fresh folder if allowed. Check the editor version. In Godot choose **Editor → Manage Export Templates** and [install from the verified TPZ file](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html) only if missing. A TPZ is a ZIP of templates. Check the installed label and both files. If verification or installation is blocked, report that step pending.
+
+**PowerShell example for standard 4.8 x64.** Use only in `FullLanguage`. Set `$Toolkit` as above. For later commands, `$Godot` is the full path to the verified console executable. For each missing component set `$EditorZip` or `$TemplateZip` to its absolute archive path and `$EditorHash` or `$TemplateHash` to the publisher fingerprint. Save the TPZ with a `.zip` extension for `Expand-Archive`. Adapt destinations and names to detected copies before running. Create missing parent folders first. Run the two component checks separately. Stop the affected step on any error.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { throw 'Use the manual route' }
+$Version = '4.8'
+$EditorDir = Join-Path $Toolkit "Apps\Godot\$Version"
+$Templates = Join-Path $env:APPDATA "Godot\export_templates\$Version.stable"
+$EditorName = "Godot_v$Version-stable_win64"
+$Arch = 'x86_64'
+
+function Assert-KitFile($Path) {
+    if (!(Test-Path -LiteralPath $Path -PathType Leaf) -or
+        (Get-Item -LiteralPath $Path).Length -eq 0) { throw "Missing or empty file: $Path" }
+}
+function Assert-KitEditor($Dir) {
+    $Console = Join-Path $Dir "$($EditorName)_console.exe"
+    Assert-KitFile (Join-Path $Dir "$EditorName.exe")
+    Assert-KitFile $Console
+    $Result = & $Console --version
+    if ($LASTEXITCODE -ne 0 -or $Result -notlike "$Version.stable.official.*") {
+        throw 'Check the editor version and edition'
+    }
+}
+function Assert-KitTemplates($Dir) {
+    $Label = Get-Content -LiteralPath (Join-Path $Dir 'version.txt') -Raw
+    if ($Label.Trim() -ne "$Version.stable") { throw 'Wrong template version' }
+    Assert-KitFile (Join-Path $Dir "windows_debug_$Arch.exe")
+    Assert-KitFile (Join-Path $Dir "windows_release_$Arch.exe")
+}
+function Expand-KitStage($Zip, $Hash, $Target) {
+    if ($Hash -notmatch '^[0-9a-f]{64}$' -or
+        (Get-FileHash -LiteralPath $Zip -Algorithm SHA256).Hash -ne $Hash) {
+        throw "Check the publisher fingerprint for $Zip"
+    }
+    $Stage = "$Target.stage-$([guid]::NewGuid())"
+    Write-Host "Staging in $Stage"
+    New-Item -ItemType Directory -Path $Stage | Out-Null
+    Expand-Archive -LiteralPath $Zip -DestinationPath $Stage
+    return $Stage
+}
+```
+
+```powershell
+if (!(Test-Path -LiteralPath $EditorDir)) {
+    $Stage = Expand-KitStage $EditorZip $EditorHash $EditorDir
+    Assert-KitEditor $Stage
+    [IO.Directory]::Move($Stage, $EditorDir)
+}
+Assert-KitEditor $EditorDir
+$Godot = Join-Path $EditorDir "$($EditorName)_console.exe"
+```
+
+```powershell
+if (!(Test-Path -LiteralPath $Templates)) {
+    $Stage = Expand-KitStage $TemplateZip $TemplateHash $Templates
+    $Source = Join-Path $Stage 'templates'
+    Assert-KitTemplates $Source
+    [IO.Directory]::Move($Source, $Templates)
+    [IO.Directory]::Delete($Stage, $false)
+}
+Assert-KitTemplates $Templates
+```
+
+**Recovery.** Record the planned final paths before extraction and each staging path as soon as it appears. Use the private recovery notes. Each move stays on the same drive and fails if the destination appeared during extraction. After interruption, check the final folders first. Keep valid components. Compare any leftover staging folder with the verified archive. Leave unknown files alone. Retry only the missing part with a new stage. Clean up only confirmed setup leftovers after verification. Finish with a real export and launch before claiming export works.
 
 ### Art, animation and audio
 
@@ -128,9 +229,9 @@ A Model Context Protocol (MCP) connection lets a client call another program. Re
 
 ## 4. Save local results and register the workflow
 
-Copy [WORKFLOW.md](WORKFLOW.md) to the private toolkit if selected. Compare any existing copy first and preserve local changes. If missing from the supplied kit, complete independent checks and mark automatic guidance pending. Never substitute INSTALL.md.
+If selected, copy [WORKFLOW.md](WORKFLOW.md) to the private toolkit only if no copy exists. Otherwise compare first and merge only approved changes. Follow [file protection and recovery](#2-protect-files-before-changing-anything) for every edit. If the supplied guide is missing, stop. Never register INSTALL.md or START_HERE.md for future sessions.
 
-Read the existing private `tools.json` first. If it is missing, create it from observations. If it cannot be parsed or has duplicate keys, stop and recover a valid copy before updating. Merge only the approved changes. Keep all other entries, custom fields and top-level data. Do not replace the inventory with the example. Leave earlier results intact for skipped tools.
+Read the existing private `tools.json` first. If it is missing, create it from observations. Use a parser that detects duplicate keys before it can discard them. If the inventory is malformed, has duplicate keys or has the wrong structure, stop and recover a valid copy before updating. Merge only the approved changes. Keep all other entries, custom fields and top-level data. Do not replace the inventory with the example. Leave earlier results intact for skipped tools.
 
 [tools.example.json](templates/tools.example.json) shows the shape. Replace placeholders with actual paths or null. Use a JSON writer to save the data so Windows paths are stored correctly. Keep stable lowercase keys under `tools`, including `godot`, `blender`, `python`, `ffmpeg`, `ffprobe`, `tripo`, `codex` and `claude`. Mark new skipped and conditional items explicitly. For Godot, `executable` is the console program.
 
@@ -140,7 +241,7 @@ Record name, purpose, version, status, publisher URL, executable, install direct
 2. Only after both pass, recheck for concurrent edits and replace each file in one operation, JSON first. Reopen both. Confirm the selected clients can read the workflow and inventory.
 3. If interrupted between replacements, use the last validated JSON and reconcile the summary, preserving manual notes. Recover from the dated backup if needed. Repeat validation after recovery and on every refresh.
 
-If automatic instructions are off, skip registration. Otherwise follow the chosen guide and add only its marked block and any required import in the approved scope. Keep project files portable. Never write a personal path into a tracked file. Preserve overrides and unrelated text. Map the same folder into WSL if needed. Report any project-only fallback. Save private recovery steps under `Reports\` for removing the block, restoring changed files and unregistering only newly added connections.
+If automatic instructions are off, skip registration. Otherwise apply the [approved merge](#plan-the-instruction-merge) from the chosen guide once. Skip unchanged files and duplicate imports. Keep project files portable. Never write a personal path into a tracked file. Preserve overrides and unrelated text. Map the same folder into WSL if needed. Report any project-only fallback. Save private recovery steps under `Reports\` for removing the block, restoring changed files and unregistering only newly added connections.
 
 ## Test the toolchain
 
@@ -157,6 +258,6 @@ Use a new folder under `Scratch\`. Never borrow a real game or player save. Run 
 
 > Rewrite “The meeting was postponed” in simpler English.
 
-Check that the first two actually read the workflow and inventory. Expect the chosen roles, Godot by default, zero unapproved costs and one playable round. Expect one editable character, separate clip and live outputs, no camera imagery on the face and no unnecessary game. The third should skip the toolkit. A file write alone proves nothing.
+Check that the first two actually read the workflow and inventory. Expect the chosen roles, Godot by default, zero unapproved costs and one playable round. Expect one editable character, separate clip and live outputs, no camera imagery on the face and no unnecessary game. The third should skip the toolkit. Record automatic loading separately for each client. Mark it pending until a fresh session confirms the reads.
 
 Return a brief checklist under **verified**, **installed but untested**, **conditional or skipped**, **waiting for user action** and **failed**. Include private locations for the workflow, inventory, backups, tests and recovery instructions. Fix and retest what you can within scope. End setup here.

@@ -1,16 +1,16 @@
 # Known problems and workarounds
 
-These are observations from the December 2026 checks. A suggested next test is marked where the original check stopped. See [the inventory](TOOLS.md) for exact versions and [the installer](INSTALL.md) for safe test steps.
+This guide combines December 2026 tool checks with troubleshooting steps for optional tools. The new [one-message setup](START_HERE.md) remains untested end to end. See [the inventory](TOOLS.md) for exact versions and [advanced setup](INSTALL.md) for safe test steps.
 
 ## The assistant can see a tool but cannot use it
 
-| Symptom | What happened | What to try |
+| Symptom | Possible cause | What to try |
 | --- | --- | --- |
-| A delegated installer cannot write outside its folder | A delegated read worked. The worker could not approve wider access. | Use a direct local session for the specific approved installer. Keep permission checks in place. |
-| A desktop app loads instructions but a terminal client misses them | Desktop loading passed. Automatic loading in the standalone Claude command-line interface (CLI) remains untested. | Check the command path and active profile. Repeat the [setup tests](README.md#choose-your-setup) in that client. |
-| A client warns about its home folder | A restricted version check returned a version despite the warning. A local read worked. | Check the working folder and active instruction file, including any override. Test a harmless read. |
-| A Tripo connection is listed but cannot read | A read-only check passed in one client. Registration alone does not prove access. | Check the connection name, network and authorization separately in each client. After approval, repeat a read-only list. Skip generation. |
-| Different npm versions appear | The user command reported 12.2.0. The package bundled with Node was 11.19.0. | Check the executable and version from the shell doing the work. Pin local project packages. |
+| A delegated installer cannot write outside its folder | The worker may lack permission to request broader access. | Use a direct local session for the approved installer. Keep permission checks in place. |
+| A desktop app loads instructions but a terminal client misses them | Profiles and instruction files can differ. Standalone Claude automatic loading remains unverified. | Check the command path and active profile. Repeat the [setup tests](INSTALL.md#test-the-toolchain) in that client. |
+| A client warns about its home folder | The current workspace may restrict access. | Check the working folder and effective instruction file, including overrides. Test a harmless read. |
+| A Tripo connection is listed but cannot read | Registration alone does not prove access. | Check the connection name, network and authorization in each client. With approval, try a read-only list. Skip generation. |
+| Different npm versions appear | A separate npm installation may take priority over the copy bundled with Node. | Check the executable and version from the shell doing the work. Pin local project packages. |
 
 ## Godot
 
@@ -33,7 +33,7 @@ These are observations from the December 2026 checks. A suggested next test is m
 
 - **Khronos glTF Validator** had no stable Windows build or stable-tagged npm release in the check. The Node dependency `2.0.0-dev.3.10` passed two valid files and rejected a damaged one. Verify and pin the reviewed package. Do not assume a standalone validator command exists.
 - **Blender skills** detected the GPU but reported a device-library warning. No GPU render was proved. Test one frame with the intended rendering settings. **Frame By Plane** loaded, but layered editing and rendering were untested. The **VRM Add-on** exported two formats, but facial motion and tracking were untested.
-- **Spine** can use a different editor through its launcher. Use `-u 4.2.43` to pin the command-line version for the documented file test. Choose the version appropriate to your own files and use new output names. Check runtime rights before distributing a game.
+- **Spine** can open another editor version through its launcher. With licensed access, [pin the version](https://esotericsoftware.com/spine-command-line-interface) appropriate to your files. Try a disposable export with a new name. Check runtime rights before distributing a game.
 - **Comfy Desktop** needed interactive first-run choices. The portable alternative started locally and detected the GPU. The archive included six optional preview model files. Startup also worked without them. Before downloading, check the contents and size. Get explicit approval for any bundled model files. No image generation was tested.
 - **SAM 2.1 and Qwen Image Layered** had metadata reviews only. File size alone cannot predict memory use. SAM’s guidance favoured Linux under WSL on Windows. The full Qwen model files were about 54 GiB before working memory. Its shared encoder needs a separate terms check. Do not change system features or fetch weights automatically.
 

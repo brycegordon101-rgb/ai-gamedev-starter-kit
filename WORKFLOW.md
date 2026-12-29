@@ -24,7 +24,7 @@ Adjust the first line for a custom folder. In Windows Subsystem for Linux, use t
 
 ## Choose the work
 
-For a new game, you can read the [incremental or idle brief](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Incremental_Game_Brief.md) or [roguelike or roguelite brief](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Roguelike_Game_Brief.md) on GitHub. Copy the Markdown (plain text) into an editor or chat. For an optional fill-in form, download the [incremental HTML file](templates/Incremental_Game_Brief.html) or [roguelike HTML file](templates/Roguelike_Game_Brief.html) and open it in a browser.
+For a new game, the [incremental or idle form](https://brycegordon101-rgb.github.io/ai-gamedev-starter-kit/templates/Incremental_Game_Brief.html) and [roguelike or roguelite form](https://brycegordon101-rgb.github.io/ai-gamedev-starter-kit/templates/Roguelike_Game_Brief.html) are optional. Plain text versions are on GitHub for [incremental games](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Incremental_Game_Brief.md) and [roguelikes](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Roguelike_Game_Brief.md).
 
 Read the brief, project rules, design decisions and last handoff. Check version control status where allowed. Preserve unfinished work, other files, existing tools and engine versions. Use the roles from the chosen setup. Delegate only with authorization. A single assistant can do the full job.
 
@@ -35,9 +35,9 @@ Read the brief, project rules, design decisions and last handoff. Check version 
 | New game | Describe what a player does in the first minute. | The requested scope is playable and checked. |
 | Asset, animation, avatar or tool | Confirm the target format, size and destination. Make one sample. | It works in its destination and editable sources are available. Skip game stages. |
 
-For a new PC game, suggested defaults are Godot 4 standard, typed GDScript (Godot code with declared value types), Windows and Git. Pick 2D, layers that suggest depth (2.5D), or full 3D to fit the idea. Start small. One room, one choice and an immediate retry may be enough. Add networking, servers, permanent upgrades or large worlds only when the brief needs them.
+For a new PC game, suggested defaults are Godot 4 standard, typed GDScript (Godot code with declared value types) and Windows. Git for change history is optional. Use only available, approved tools. Defer extras until needed. Pick 2D, layers that suggest depth (2.5D), or full 3D to fit the idea. Start small. One room, one choice and an immediate retry may be enough. Add networking, servers, permanent upgrades or large worlds only when the brief needs them.
 
-Make small reversible assumptions explicit. Ask about decisions that materially change the idea, cost, rights or an irreversible action. Keep project decisions local. For a new game being built, record the brief, engine version, project-relative paths and commands in concise project instructions. Preserve existing instructions. A portable fallback can live in `docs/GAME_BASELINE.md`, referenced by `AGENTS.md` or `CLAUDE.md`. If both clients need the same guidance, Claude can import `@AGENTS.md`. Keep private paths and machine data out of shared files.
+Make small reversible assumptions explicit. Ask about decisions that materially change the idea, cost, rights or an irreversible action. Keep project decisions local. For a new game being built, record the brief, engine version, project-relative paths and commands in concise project instructions. Preserve existing instructions. A portable fallback can live in `docs/GAME_BASELINE.md`, referenced by `AGENTS.md` or `CLAUDE.md`. If both clients need the same guidance, check which file Codex reads, including overrides. Only add a Claude import if that file is not already loaded. Keep private paths and machine data out of shared files.
 
 ### Coordinate only when needed
 
