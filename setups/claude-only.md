@@ -2,7 +2,7 @@
 
 Claude plans, implements, checks the result and reports any gaps. Skip Codex and the delegation plugin.
 
-The Claude-only setup is untested. For a 3D game, [check the Blender model in the running game](../START_HERE.md#5-save-instructions-and-finish-a-sample).
+The Claude-only setup is untested. For a 3D game, [check the Blender model in the running game](../WORKFLOW.md#evidence-and-handoff).
 
 ## Prepare on Windows
 
@@ -12,7 +12,7 @@ Before the plan, [inspect existing instructions and propose one merge](../INSTAL
 
 ## Choose where the rules apply
 
-**Project only.** Use the approved starter’s `CLAUDE.md`. Check inherited files, existing `@AGENTS.md` imports and any automatically loaded `AGENTS.md` first. Reuse an equivalent block. Avoid hiding existing guidance when adding `CLAUDE.md`. Include any needed import in the plan. Leave Codex files alone.
+**Project only.** Use the approved project folder’s `CLAUDE.md`. Check inherited files, existing `@AGENTS.md` imports and any automatically loaded `AGENTS.md` first. Reuse an equivalent block. Avoid hiding existing guidance when adding `CLAUDE.md`. Include any needed import in the plan. Leave Codex files alone.
 
 Keep both `<TOOLKIT>` placeholders as written. This is intentional, and the assistant fills them in when it reads the block. They stand for the default folder below the current user’s home. For a custom location, supply it privately in the session or in an explicitly excluded local file the client reads. Never put a personal path in a tracked file.
 
@@ -34,7 +34,7 @@ Keep unrelated text. Change only the agreed section. Stop if the file changed af
 
 ## Test in new sessions
 
-These longer tests are optional and use some of your plan’s limit. Report automatic loading as pending until a fresh session in the selected client confirms the reads. Run only approved tests within the agreed budget. Use a new Claude chat in an empty folder. For a project-only setup, use a fresh copy of the starter folder. Start a separate session for each prompt. Give no hints about the toolkit.
+These longer tests are optional and use some of your plan’s limit. Report automatic loading as pending until a fresh session in the selected client confirms the reads. Run only approved tests within the agreed budget. Use a new Claude chat in an empty folder. For a project-only setup, use a fresh copy of the project folder. Start a separate session for each prompt. Give no hints about the toolkit.
 
 1. “Plan a small PC card game. What engine would you choose, who does the work, what can you spend and what would you play first? Create no files.”
 2. “Plan an original 3D character for a looping clip and a live avatar. What would you deliver? Planning only.”

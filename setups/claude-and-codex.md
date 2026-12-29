@@ -26,7 +26,7 @@ This is optional and uses more of your plan. It helps with larger games once the
 
 ## Choose where the rules apply
 
-**Project only.** At the approved starter root, put one shared block in the file Codex reads. Use the first nonempty `AGENTS.override.md`, `AGENTS.md` or configured fallback, in that order. Default to `AGENTS.md` if none applies. Check what Claude already loads, including imports. Only if needed, add one import to the project’s `CLAUDE.md` pointing to the effective file, such as `@AGENTS.md` or `@AGENTS.override.md`. Preserve existing guidance. If the override contains Codex-only rules, propose one block per client in the files each reads. Keep any earlier imports intact.
+**Project only.** At the approved project root, put one shared block in the file Codex reads. Use the first nonempty `AGENTS.override.md`, `AGENTS.md` or configured fallback, in that order. Default to `AGENTS.md` if none applies. Check what Claude already loads, including imports. Only if needed, add one import to the project’s `CLAUDE.md` pointing to the effective file, such as `@AGENTS.md` or `@AGENTS.override.md`. Preserve existing guidance. If the override contains Codex-only rules, propose one block per client in the files each reads. Keep any earlier imports intact.
 
 Keep both `<TOOLKIT>` placeholders as written. This is intentional, and the assistant fills them in when it reads the block. They stand for the default folder below the current user’s home. For a custom location, supply it privately in the session or in an explicitly excluded local file the client reads. Never put a personal path in a tracked file.
 
@@ -49,7 +49,7 @@ Keep unrelated text. Change only the agreed section. Stop if the file changed af
 
 ## Test in new sessions
 
-These longer tests are optional and use some of your plan’s limit. Report automatic loading as pending until a fresh session in the selected client confirms the reads. Run only approved tests within the agreed budget. Try each client separately in an empty folder. Start Codex directly for its tests. For a project-only setup, use a fresh copy of the starter folder. Start a separate session for each prompt. Give no hints about the toolkit.
+These longer tests are optional and use some of your plan’s limit. Report automatic loading as pending until a fresh session in the selected client confirms the reads. Run only approved tests within the agreed budget. Try each client separately in an empty folder. Start Codex directly for its tests. For a project-only setup, use a fresh copy of the project folder. Start a separate session for each prompt. Give no hints about the toolkit.
 
 1. “Plan a small PC card game. What engine would you choose, who does the work, what can you spend and what would you play first? Create no files.”
 2. “Plan an original 3D character for a looping clip and a live avatar. What would you deliver? Planning only.”

@@ -31,7 +31,7 @@ Choose [Claude and Codex](setups/claude-and-codex.md), [Claude only](setups/clau
 | First 3D asset | Blender. Add the validator for 3D file checks and Godot only for an engine test |
 | Look around first | Inventory only. No installs, downloads or settings changes |
 
-If you choose project-only instructions, name the destination project or starter folder. Keep those instructions outside the downloaded kit. Replace the brackets in this prompt. Skip anything you don't want.
+If you choose project-only instructions, name the destination project folder. Keep those instructions outside the downloaded kit. Replace the brackets in this prompt. Skip anything you don't want.
 
 > Read INSTALL.md once, WORKFLOW.md, TOOLS.md and the chosen setup guide. My setup is [choice]. My tools are [selection]. Automatic instructions are [user / project / off]. Start with read-only checks. You may read the public kit and publisher details online, including download sizes. Propose changes and tests. Wait for my approval before making changes, downloading software, running setup commands, testing connections or delegating. Then install and verify only that selection on this PC. Make secret-free backups before each edit. Keep all local records private. Spend zero money and zero credits. Use disposable tests only.
 
@@ -54,7 +54,7 @@ Check `$ExecutionContext.SessionState.LanguageMode` first. If it fails or isn’
 
 ### Plan the instruction merge
 
-Before asking for approval, resolve the exact private toolkit and starter paths. For project rules, choose an unused private folder or identify an existing starter from its records and contents. Show the exact destination and get approval for reuse in the plan. For advanced setup only, the user can name another project. Never target the kit or assume the current folder is the project.
+Before asking for approval, resolve the exact private toolkit and project paths. For project rules, choose an unused private folder or identify an existing one from its records and contents. Show the exact destination and get approval for reuse in the plan. For advanced setup only, the user can name another project. Never target the kit or assume the current folder is the project.
 
 1. Compare existing `WORKFLOW.md`, `tools.json` and `TOOLS.md` with the proposed changes. Check for invalid data, duplicate keys and interrupted edits. Preserve custom rules and notes. Never replace a customized workflow wholesale.
 2. For automatic rules inspect active profile and project instructions, inherited rules, marker pairs, [Claude imports](https://code.claude.com/docs/en/memory) and [Codex overrides](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Follow relevant imports relative to their files. Check which files each client actually loads. Never expose private contents.
@@ -187,7 +187,7 @@ if (!(Test-Path -LiteralPath $Templates)) {
 Assert-KitTemplates $Templates
 ```
 
-**Recovery.** Record the planned final paths before extraction and each staging path as soon as it appears. Use the private recovery notes. Each move stays on the same drive and fails if the destination appeared during extraction. After interruption, check the final folders first. Keep valid components. Compare any leftover staging folder with the verified archive. Leave unknown files alone. Retry only the missing part with a new stage. Clean up only confirmed setup leftovers after verification. Finish with a real export and launch before claiming export works.
+**Recovery.** Record the planned final paths before extraction and each staging path as soon as it appears. Use the private recovery notes. Each move stays on the same drive and fails if the destination appeared during extraction. After interruption, check the final folders first. Keep valid components. Compare any leftover staging folder with the verified archive. Leave unknown files alone. Retry only the missing part with a new stage. Clean up only confirmed setup leftovers after verification. Do not claim export works until a real game has been exported and launched. During first setup, report it as untested instead of building a game.
 
 ### Art, animation and audio
 
@@ -294,7 +294,7 @@ Use a new folder under `Scratch\`. Never borrow a real game or player save. Run 
 1. For a full test, make an original mesh (a 3D shape) with two keyframes in Blender. Export a GLB, validate it, import into Godot and inspect a rendered frame. Add a transparent sprite and short local sound. Bind Space to change the visible scene and play the sound. Compare before and after. Distinguish a playback reading from hearing the sound.
 2. Run [the applicable commands](WORKFLOW.md#evidence-and-handoff). Check test discovery and exit codes. Break one expected value in the scratch test, confirm failure, restore and rerun. Zero discovered tests cannot pass.
 3. Export a Windows build with matching templates. Keep its data pack next to it if separate. Launch outside the editor and exercise the interaction. Inspect the output for accidental test files or bridges. Report automated and human checks separately.
-4. Refresh both private inventories after testing using the same merge and validation steps. If automatic loading is off, skip the session checks. Start a **new session for each prompt** in an unrelated empty directory for every chosen client. For project-only rules use a fresh starter copy. Give no filenames or hints.
+4. Refresh both private inventories after testing using the same merge and validation steps. If automatic loading is off, skip the session checks. Start a **new session for each prompt** in an unrelated empty directory for every chosen client. For project-only rules use a fresh copy of the project folder. Give no filenames or hints.
 
 > Plan a small PC card game. Which engine, who does the work, what can you spend and what would you play first? Create no files.
 
