@@ -34,8 +34,8 @@ For an asset, try “Make one original transparent key icon. Check it at 32 pixe
 
 Markdown (`.md`) is plain text with simple formatting marks. Read either brief on GitHub, then copy it into any text editor or your assistant’s chat.
 
-- [Incremental or idle game brief](templates/Incremental_Game_Brief.md) for games where resources grow over time.
-- [Roguelike or roguelite brief](templates/Roguelike_Game_Brief.md) for games built around repeated attempts called runs.
+- [Incremental or idle game brief](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Incremental_Game_Brief.md) for games where resources grow over time.
+- [Roguelike or roguelite brief](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Roguelike_Game_Brief.md) for games built around repeated attempts called runs.
 
 Start with the 10 essentials. Skip any question. Keep your copy private and give it to your assistant. If you leave the first step blank, the assistant should write a plan and wait for your approval before editing files.
 

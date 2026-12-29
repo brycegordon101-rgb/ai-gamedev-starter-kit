@@ -1,0 +1,6 @@
+# GitHub Pages settings. The Markdown briefs share names with the HTML forms,
+# so they are read on GitHub instead of being built into the website.
+title: AI Game Dev Starter Kit
+exclude:
+  - templates/Incremental_Game_Brief.md
+  - templates/Roguelike_Game_Brief.md

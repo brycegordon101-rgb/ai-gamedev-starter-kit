@@ -24,7 +24,7 @@ Adjust the first line for a custom folder. In Windows Subsystem for Linux, use t
 
 ## Choose the work
 
-For a new game, you can read the [incremental or idle brief](templates/Incremental_Game_Brief.md) or [roguelike or roguelite brief](templates/Roguelike_Game_Brief.md) on GitHub. Copy the Markdown (plain text) into an editor or chat. For an optional fill-in form, download the [incremental HTML file](templates/Incremental_Game_Brief.html) or [roguelike HTML file](templates/Roguelike_Game_Brief.html) and open it in a browser.
+For a new game, you can read the [incremental or idle brief](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Incremental_Game_Brief.md) or [roguelike or roguelite brief](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Roguelike_Game_Brief.md) on GitHub. Copy the Markdown (plain text) into an editor or chat. For an optional fill-in form, download the [incremental HTML file](templates/Incremental_Game_Brief.html) or [roguelike HTML file](templates/Roguelike_Game_Brief.html) and open it in a browser.
 
 Read the brief, project rules, design decisions and last handoff. Check version control status where allowed. Preserve unfinished work, other files, existing tools and engine versions. Use the roles from the chosen setup. Delegate only with authorization. A single assistant can do the full job.
 
