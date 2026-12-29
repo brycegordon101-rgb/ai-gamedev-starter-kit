@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Incremental &amp; idle · Game brief</title>
+<style>
+*{box-sizing:border-box}body{--ink:#192c2b;--muted:#546661;--dark:#113831;--a:#056750;--b:#dff2e9;--hi:#c8f784;--paper:#f5f6f2;--edge:#d6ddd7;color:var(--ink);background:var(--paper);font:16px/1.48 "Segoe UI",Arial,sans-serif;margin:0}
+body.Roguelike{--dark:#24213f;--ink:#24213a;--muted:#605e73;--a:#5d41a0;--b:#ede9fb;--paper:#f6f5f9;--edge:#dedce8;--hi:#ffd48f}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;font-size:14px;font-weight:600;padding:11px 17px;border:1px solid var(--edge);background:white;border-radius:8px}
+button:hover{border-color:var(--a);color:var(--a)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+header{background:var(--dark);color:white}.wrap{max-width:1130px;padding:0 30px;margin:auto}
+.top,.row,.actions,.bar,.controls,.next{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top,.bar,.next{justify-content:space-between}.top{padding:23px 0 18px;border-bottom:1px solid #ffffff30}
+.cap{font:700 12px/1.3 "Consolas",monospace;letter-spacing:1.65px;text-transform:uppercase}
+.cap svg{color:var(--hi)}.hint{color:var(--hi)}.bar{padding:26px 0 33px}.bar p{margin:6px 0 0;color:#ffffffcd;max-width:720px;font-size:15px}
+h1,h2,p{margin:0}h1{font:normal clamp(36px,4vw,54px)/1.14 Georgia,serif;letter-spacing:-1.2px}
+.actions button{background:transparent;color:#fff;border-color:#ffffff67}.actions button:hover{border-color:white}
+.actions .accent{background:var(--hi);color:var(--dark);border-color:transparent}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:40px;margin:32px auto 60px;align-items:start}
+aside{position:sticky;top:18px}.tracker{display:flex;justify-content:space-between;font-weight:650;font-size:14px}
+meter{width:100%;height:12px;margin:5px 0 16px;display:block;appearance:none;background:none}
+meter::-webkit-meter-bar{background:var(--edge);border:0;border-radius:20px;height:6px}
+meter::-webkit-meter-optimum-value{background:var(--a);border-radius:20px}
+nav{display:flex;flex-direction:column;gap:4px}nav button{font-weight:500;background:transparent;display:flex;align-items:center;text-align:left;border:none;gap:10px;padding:11px 9px}
+nav button span{font:13px "Consolas",monospace;color:var(--muted)}
+nav button small{margin-left:auto;color:var(--muted);font-size:12px}nav button[aria-current=true]{background:var(--b);color:var(--a);font-weight:bold}
+nav button[aria-current=true] span{color:var(--a)}
+.note{margin-top:20px;padding:16px 2px;border-top:1px solid var(--edge);color:var(--muted);font-size:13px;line-height:1.6}
+aside .plain{font-size:13px;padding:4px 0}
+main:focus{outline:none}aside{min-width:0}main{background:white;padding:32px 38px;border-radius:16px;border:1px solid var(--edge);box-shadow:0 5px 12px #101a2204;min-width:0;scroll-margin-top:12px}
+main .cap{color:var(--a)}h2{font:normal 34px/1.2 Georgia,serif;letter-spacing:-.45px;margin:8px 0}
+main p,.help{color:var(--muted);font-size:15px}.question{margin:26px 0 0;border-top:1px solid var(--edge);padding-top:21px}
+.label{display:flex;gap:10px;align-items:flex-start;font-size:17px;font-weight:650}
+.idx{flex:none;margin-top:2px;display:inline-grid;background:var(--paper);border:1px solid var(--edge);border-radius:6px;place-items:center;font:600 12px Consolas,monospace;width:23px;height:23px;color:var(--muted)}
+.done .idx{background:var(--a);border-color:var(--a);color:white}
+.help{margin:6px 0 0 33px;font-size:14px}
+textarea,input[type=text]{display:block;padding:12px 14px;background:var(--paper);border:1px solid var(--edge);border-radius:8px;width:100%;margin-top:12px;line-height:1.5}
+textarea{resize:vertical;min-height:74px}::placeholder{color:var(--muted);opacity:.82;font-size:15px}
+.opts{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.opts label{display:flex;cursor:pointer;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid var(--edge);line-height:1.45}
+.opts label:hover{border-color:var(--a)}.opts label:has(input:checked){color:var(--a);background:var(--b);border-color:var(--a)}
+.opts input{accent-color:var(--a);height:16px;width:16px;flex:none;margin:0}
+.opts.one{display:grid;grid-template-columns:1fr}
+.next{margin-top:32px;padding-top:24px;border-top:1px solid var(--edge)}.primary{background:var(--a);color:#fff;border-color:var(--a)}
+.primary:hover{background:var(--dark);color:white}.plain{border:0;background:none;padding:6px 0;color:var(--a);font-size:13px}.micro{font-size:12px;color:var(--muted);padding-top:10px}
+#review{min-height:425px;white-space:pre-wrap;font:14px/1.55 Consolas,monospace}
+.reviewinfo{padding:14px 16px;background:var(--b);border-radius:8px;margin:20px 0;color:var(--ink);font-size:14px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:var(--dark);color:white;border-radius:10px;padding:14px 20px;box-shadow:0 2px 15px #1112;z-index:10}
+#toast:empty{display:none}#printable{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:16px;margin-top:20px}aside{position:static}.wrap{padding:0 16px}nav{flex-direction:row;overflow:auto;white-space:nowrap;padding-bottom:5px}nav button{flex:none}nav button small,.note,.illustration{display:none}main{padding:24px}.top{gap:20px}.bar{padding:18px 0 22px}.actions button{padding:9px 12px}.top .cap{width:100%}meter{margin-bottom:9px}aside .plain{display:none}}
+@media(max-width:480px){main{padding:21px 15px}.actions{gap:6px}.actions button{font-size:13px}.label{font-size:16px}.next button{padding:10px 12px;font-size:13px}.bar p{font-size:14px}h1{font-size:33px}h2{font-size:29px}.help{margin-left:0}.question{margin-top:18px;padding-top:16px}}
+@media print{header,.layout,#toast{display:none}body{background:white;color:#111}#printable{display:block;font:11pt/1.45 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}#printable h2{break-after:avoid;font-size:18pt}#printable section{break-inside:avoid;margin:12pt 0}}
+</style></head>
+<body class="Incremental">
+<header><div class="wrap">
+<div class="top"><div class="row cap"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 12-6 12 6-12 6z M2 13l12 6 12-6M2 18l12 6 12-6"/></svg>Game design <span class="hint">/</span> Project brief</div>
+<div class="actions"><button id="save">Save editable copy</button><button class="accent" id="show">Review &amp; export →</button></div></div>
+<div class="bar"><div><h1>Incremental &amp; idle</h1><p>Answer the 10 essentials, then add as much detail as you like. Skip any question. Save before closing.</p></div>
+<svg class="illustration" width="120" height="76" viewBox="0 0 120 76" fill="none" stroke="var(--hi)" stroke-width="2" aria-hidden="true"><path d="M20 5v16M12 13h16M103 40v10M98 45h10M96 5v8M92 9h8" stroke-linecap="round"/><path d="m8 42 23-15 16 4 33-23m-11 0h11v11" stroke-linejoin="round"/><ellipse cx="20" cy="56" rx="13" ry="5" fill="var(--hi)" fill-opacity=".2"/><path d="M7 56 V65 a13 5 0 0 0 26 0 V56"/><ellipse cx="50" cy="43" rx="13" ry="5" fill="var(--hi)" fill-opacity=".2"/><path d="M37 43 V65 a13 5 0 0 0 26 0 V43"/><path d="M37 51a13 5 0 0 0 26 0"/><path d="M37 59a13 5 0 0 0 26 0"/><ellipse cx="80" cy="30" rx="13" ry="5" fill="var(--hi)" fill-opacity=".2"/><path d="M67 30 V65 a13 5 0 0 0 26 0 V30"/><path d="M67 38a13 5 0 0 0 26 0"/><path d="M67 46a13 5 0 0 0 26 0"/><path d="M67 54a13 5 0 0 0 26 0"/><path d="M67 62a13 5 0 0 0 26 0"/></svg></div></div></header>
+<div class="wrap layout">
+<aside><div class="tracker"><span>Essentials</span><span id="count"></span></div><meter id="meter" aria-label="Essentials answered" min="0" max="10"></meter>
+<nav aria-label="Brief sections" id="menu"></nav>
+<div class="note"><strong>Keep a draft</strong><br>Save an editable copy to reopen later. Changes are not saved automatically. This file works offline and does not send data anywhere.</div>
+<button class="plain" id="reset">Start a blank brief</button>
+</aside>
+<main id="main" tabindex="-1"><noscript>Open the downloaded HTML file in your desktop browser with JavaScript enabled to fill out this document.</noscript></main>
+</div>
+<div id="toast" role="status"></div><div id="printable"></div>
+<script id="draft" type="application/json">{}</script>
+<script>
+'use strict'
+const groups=[{"name": "The essentials", "desc": "Start here. A working title and rough ideas are enough. Skip any question you want your assistant to help with.", "items": [["name", "Game name or working title", "text", "Clockwork Orchard", ""], ["pitch", "What’s the game in one sentence?", "text", "Grow an orchard of clockwork trees that keep working while you’re away.", ""], ["theme", "What world and mood should it have?", "text", "Cozy mechanical workshop, warm brass, quiet evenings, a little mystery.", ""], ["core", "What does the player do over and over?", "text", "Harvest fruit → sell it → upgrade a tree → automate a row → unlock a new orchard.", ""], ["hook", "What makes this game worth choosing?", "text", "Trees share gears. Speeding one up can slow down its neighbour.", "Name one choice or interaction that should feel different from other games."], ["loop", "What should keep players coming back?", "text", "Return to a transformed orchard, find a new tree species and redesign the layout.", ""], ["style", "What should the game look like?", "text", "Hand-painted 2D, side view, warm copper on dark leaves. Simple buttons with engraved symbols.", "Describe the camera, art style and one striking detail. You can add references later."], ["quality", "What quality should the first playable build reach?", "one", ["Prototype — prove the idea with simple art", "Playable demo — coherent art, sound and UI", "Polished slice — one small section at release quality", "Custom target"], "Choose one. For a custom target, describe your standard under Art, UI & sound."], ["scope", "What absolutely has to be in the first version?", "text", "One orchard, three trees, two upgrade paths and a working offline payout.", "List the few things you would miss immediately. Put stretch goals in the last section."], ["start", "What should your assistant do first?", "one", ["Discuss the idea only", "Write a plan and wait for approval", "Build a playable prototype", "Build the first version described here"], "If unanswered, the exported brief asks for a plan first. No files should change until you approve it."]]}, {"name": "Player & references", "desc": "Help your assistant understand your taste. A specific reason to borrow or avoid something is more useful than a list of titles.", "items": [["aud", "Who is this for, and when will they play?", "text", "Someone checking progress between matches, with occasional longer optimization sessions.", ""], ["feel", "How should the player feel?", "many", ["Relaxed", "Curious", "Clever", "Powerful", "Under pressure", "Rewarded for mastery", "Surprised", "Emotionally invested"], ""], ["refs", "Which games or media are useful references?", "text", "Reference 1 — the pacing I like, the element I dislike. Reference 2 — how the UI explains upgrades.", "Describe what to borrow at the level of ideas. Keep the actual characters, art and levels original."], ["anti", "What would ruin the experience for you?", "text", "Mandatory daily logins, forced clicking, long stretches without choices.", ""], ["story", "What story or personality belongs in the game?", "text", "No plot, just funny machine descriptions and an occasional visitor.", ""], ["first", "Walk through an ideal first minute.", "text", "The player makes a sale, buys a tree and sees income rise without another click.", ""], ["moment", "What moment would make someone tell a friend?", "text", "A machine chain fills the entire screen and the production graph takes off.", ""]]}, {"name": "Economy & upgrades", "desc": "Map the flow of value. Approximate examples are fine. Leave formulas to the workers unless you have a specific model in mind.", "items": [["activity", "How does the player interact?", "many", ["Click or tap", "Place buildings", "Allocate workers", "Connect production lines", "Trade", "Choose upgrades", "Manage a build", "Mostly watch"], ""], ["unit", "What is earned, spent and converted?", "text", "Fruit sells for coins. Coins buy gears. Rare seeds unlock permanent tree types.", ""], ["source", "What produces the first resource?", "text", "Start with one tree producing 1 fruit per second. Harvesting manually gives a small bonus.", ""], ["buy", "What does the first purchase cost and change?", "text", "A 20-coin gear doubles one tree’s yield. A second tree costs 35 coins.", ""], ["choice", "What makes one purchase better than another?", "text", "More trees give steady growth, but machinery is stronger once several trees share a row.", ""], ["scale", "How should prices and income scale?", "text", "Steadily rising prices, milestone multipliers every 10 levels and cheaper catch-up for neglected rows.", ""], ["power", "Which upgrades should exist?", "many", ["Flat gains", "Multipliers", "Synergies", "Milestone bonuses", "Research tree", "Temporary boosts", "Permanent unlocks", "Trade-offs"], ""], ["cap", "What limits progress, and how can players adapt?", "text", "Land, power and storage are limited. Reorganizing the layout should beat waiting.", ""], ["extra", "What other systems should interact with the economy?", "text", "A market with shifting demand, crafting or events. Mention what can safely be left out.", ""]]}, {"name": "Pacing & automation", "desc": "Describe the rhythm of a session so your assistant can simulate it before filling the game with content.", "items": [["play", "How much active play should it reward?", "one", ["Fully active", "Active early, idle later", "Idle with optional bursts", "Mostly idle"], ""], ["time", "How long is a session, and how often do people return?", "text", "Two minutes to check in, 20 minutes to optimize. A few visits a day.", ""], ["pace", "When should the big milestones happen?", "text", "First upgrade at 20 seconds, automation at 3 minutes, new system at 15 minutes, first reset at 1 hour.", ""], ["auto", "Which tasks become automatic and what unlocks them?", "text", "Auto-harvest after three trees. Auto-buy after the first prestige. Leave layout choices manual.", ""], ["active", "Why stay active when machines do the work?", "text", "Short optional optimizations give a small boost. No penalties for stepping away.", ""], ["wait", "How long is too long without a meaningful decision?", "text", "No idle wait over 2 minutes early on. Near the end, an overnight target is fine.", ""], ["buytype", "What purchasing and number controls are needed?", "many", ["Buy 1", "Buy 10", "Buy Max", "Buy to milestone", "Undo or refund", "Compare upgrades", "Scientific notation", "Short suffixes", "Time to afford"], ""], ["fast", "What should happen when numbers get huge?", "text", "Show 1.25M, then scientific notation after a trillion. Expose exact values on hover.", ""]]}, {"name": "Offline & prestige", "desc": "Define what survives a break or reset. “None” is a valid design choice.", "items": [["offline", "Does the game progress while closed?", "one", ["No offline progress", "Full rate", "Reduced rate", "Only certain systems"], ""], ["away", "What are the offline rules?", "text", "Eight-hour cap, 50% rate. Harvesting continues, but no automatic purchases or expired bonuses.", ""], ["return", "What should returning feel like?", "text", "Show time away, resources earned, anything capped and one suggested next purchase. Pay automatically.", ""], ["prestige", "Should players reset to grow faster?", "one", ["No resets", "One prestige layer", "Several layers", "Optional challenge resets"], ""], ["reset", "What triggers a reset and what does it grant?", "text", "Reset at 1 million lifetime coins. Preview next-run speed before confirmation.", ""], ["keep", "What is lost, kept or permanently unlocked?", "text", "Lose machines and coins. Keep discoveries, cosmetics and permanent seed upgrades.", ""], ["rebuild", "How quickly should players regain their old progress?", "text", "A good second run reaches the previous peak in about 10 minutes.", ""], ["end", "What counts as completion?", "text", "Finish the last orchard in 10 hours, then allow endless play with optional challenges.", ""], ["save", "How should saving and recovery work?", "text", "Local autosave on purchases and exit. An exportable backup and confirmation before wiping progress.", ""]]}, {"name": "Art, UI & sound", "desc": "Describe what the finished game should communicate. Prioritize one screen or interaction that your assistant should get right first.", "items": [["dim", "How is the world presented?", "one", ["Interface-led", "2D", "2.5D layers", "3D", "Mixed"], ""], ["art", "Which visual styles fit?", "many", ["Pixel art", "Clean vector", "Hand-painted", "Comic or ink", "Low-poly", "Cel-shaded", "Stylized realism", "Minimalist"], ""], ["camera", "How should the player see the action?", "text", "Single dashboard with a zoomable workshop and a fixed resource strip.", ""], ["palette", "Describe colour, lighting, fonts and shapes.", "text", "Muted background, warm highlights on useful controls, legible numbers and restrained ornament.", ""], ["ui", "What should be readable at a glance?", "text", "Balance, income per second, next unlock, time to afford and the effect of buying.", ""], ["feedback", "What should feel especially satisfying?", "text", "When a row automates, gears engage one by one. Income settles smoothly to its new rate.", ""], ["audio", "What should music and sound effects contribute?", "text", "Original calm, sparse music. Soft machine sounds. No endless ticking.", ""], ["bar", "How will you recognize the right level of polish?", "text", "At 1080p, no clipped numbers or placeholder icons. New purchases visibly transform the orchard.", ""], ["files", "What references or assets already exist?", "text", "references/moodboard.png — lighting only. assets/hero.blend — keep the silhouette.", "List project-relative paths, public links, purpose and usage rights. Put local files in the project or attach them separately. No files are embedded."]]}, {"name": "Build & handoff", "desc": "Separate what matters now from what can wait. These are project-specific exceptions to your usual workflow.", "items": [["platform", "Which platforms and controls matter?", "many", ["Windows PC", "Browser", "Android", "iOS", "Linux", "Mouse only", "Mouse and keyboard", "Controller", "Touch"], ""], ["technical", "Any engine, hardware or performance constraints?", "text", "Use my default Godot setup. Aim for 60 fps at 1440p. Must also fit a 720p window.", "For existing work, include the project name and engine version. Leave blank to follow your usual setup."], ["access", "What comfort or accessibility options matter?", "text", "Large numbers, adjustable text size, no flashing and a reduced-motion mode.", ""], ["release", "Who will receive it and how?", "text", "Private prototype, free itch.io release or a paid PC game. Include any deadline or file-size limit.", ""], ["later", "What can wait for a later version?", "text", "A second currency, cosmetic themes and seasonal events.", ""], ["never", "Which features or approaches are off limits?", "text", "No ads, paid boosts, online-only saves or new subscriptions.", ""], ["free", "What may your assistant decide without asking?", "text", "Decide internal architecture and initial balance values. Keep the visual direction and core mechanic fixed.", ""], ["approve", "What needs your approval first?", "text", "Show one mockup before making all icons. Ask before changing the main loop or adopting a new dependency.", ""], ["tripo", "Any special instructions for assets or online tools?", "text", "Use existing assets first. Propose a quote for 3D work. No generation yet.", "A note here is for planning only. Your existing credit-approval rules apply."], ["tests", "How should your assistant prove this version is ready?", "text", "Show a real purchase, reload the game, and prove that an eight-hour absence pays once.", ""], ["notes", "Anything else your assistant should know?", "text", "Other decisions, questions, trade-offs, references or deadlines.", ""]]}]
+const kind='Incremental', title=document.querySelector('h1').textContent
+const $=id=>document.getElementById(id)
+const original='<!doctype html>\n'+document.documentElement.outerHTML
+const init=JSON.parse($('draft').textContent)
+let values=init.values||{}, active=0, dirty=false, timer
+const main=$('main'), last=groups.length
+const el=(tag,txt,cls)=>{const e=document.createElement(tag); if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function btn(txt,fn,cls){const b=el('button',txt,cls);b.type='button';b.onclick=fn;return b}
+function note(txt){$('toast').textContent=txt;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',4700)}
+function answer(k){const v=values[k];return Array.isArray(v)?v.join(', '):String(v||'').trim()}
+function count(g){return g.items.filter(f=>answer(f[0])).length}
+const countAll=()=>groups.reduce((a,g)=>a+count(g),0)
+const names=groups.map(g=>g.name).concat('Review & export')
+names.forEach((name,i)=>{let b=btn('',()=>go(i));b.append(el('span',i===last?'↗':String(i+1).padStart(2,'0')),document.createTextNode(name),el('small'));$('menu').append(b)})
+function progress(){
+ $('count').textContent=count(groups[0])+' / 10';$('meter').value=count(groups[0])
+ Array.from($('menu').children).forEach((b,i)=>{b.setAttribute('aria-current',String(i===active));b.lastChild.textContent=i===last?'':count(groups[i])+'/'+groups[i].items.length})
+ document.title=(answer('name')||title)+' · Game brief'
+}
+function go(i,scroll=true){
+ active=i;main.replaceChildren();progress()
+ const g=groups[i]
+ main.append(el('div',i===last?'Brief preview':(i===0?'Quick start':'Optional details')+'  /  '+String(i+1).padStart(2,'0'),'cap'),el('h2',names[i]))
+ if(i===last)review()
+ else{
+ main.append(el('p',g.desc))
+ g.items.forEach((f,j)=>question(f,j))
+ const next=el('div',null,'next')
+ next.append(i?btn('← Back',()=>go(i-1)):btn('Skip to review',()=>go(last),'plain'),btn((i===last-1?'Review & export':'Next section')+' →',()=>go(i+1),'primary'));main.append(next)
+ }
+ if(scroll){main.focus({preventScroll:true});main.scrollIntoView({block:'start'});if(innerWidth<851)$('menu').children[i].scrollIntoView({block:'nearest',inline:'nearest'})}
+}
+function question(f,j){
+ const [k,q,mode,opt,help]=f,box=el('section',null,'question'),head=el(mode==='text'?'label':'div',null,'label'),num=el('span',null,'idx')
+ head.id='label-'+k;num.setAttribute('aria-hidden','true');head.append(num,document.createTextNode(q));box.append(head)
+ function mark(){let yes=!!answer(k);box.classList.toggle('done',yes);num.textContent=yes?'✓':String(j+1)}
+ function set(v){values[k]=v;dirty=true;mark();progress()}
+ if(help||mode==='many'){let h=el('div',(mode==='many'?'Choose any that fit. ':'')+help,'help');h.id='help-'+k;box.append(h)}
+ if(mode==='text'){
+ const e=el(k==='name'?'input':'textarea');if(k==='name')e.type='text';else e.rows=2
+ e.id='field-'+k;head.htmlFor=e.id;e.value=values[k]||'';e.placeholder='e.g. '+opt;e.autocomplete='off'
+ if(help)e.setAttribute('aria-describedby','help-'+k)
+ e.oninput=()=>{set(e.value);grow(e)};box.append(e)
+ }else{
+ const list=el('div',null,'opts '+mode);list.setAttribute('role',mode==='one'?'radiogroup':'group');list.setAttribute('aria-labelledby',head.id)
+ opt.forEach(o=>{const e=el('input'),label=el('label');e.type=mode==='one'?'radio':'checkbox';e.name=k;e.value=o;e.checked=mode==='one'?answer(k)===o:(values[k]||[]).includes(o)
+ e.onchange=()=>set(mode==='one'?o:Array.from(list.querySelectorAll('input:checked')).map(x=>x.value))
+ label.append(e,document.createTextNode(o));list.append(label)})
+ box.append(list)
+ if(mode==='one')box.append(btn('Clear selection',()=>{list.querySelectorAll('input').forEach(x=>x.checked=false);set('')},'plain'))
+ }
+ mark();main.append(box);box.querySelectorAll('textarea').forEach(grow)
+}
+function grow(e){if(e.tagName==='TEXTAREA'){e.style.height='auto';e.style.height=Math.max(76,e.scrollHeight+3)+'px'}}
+const plan='Write a plan and wait for approval'
+function brief(){
+ const lines=['# '+(answer('name')||'Untitled '+kind.toLowerCase()+' game'),'','**Genre** — '+title,'','## Assignment','', '**First step** — '+(answer('start')||plan+' (default)')+'.']
+ if(!answer('start')||[plan,'Discuss the idea only'].includes(answer('start'))) lines.push('Keep this discussion or plan in chat. Wait for approval before editing project files.')
+ else lines.push('Work within the requested scope. Verify the main interaction in the running game and report evidence, limitations and the next playable milestone.')
+ lines.push('', 'Follow my chosen assistant setup and project instructions. Use WORKFLOW.md and the private tool inventory if configured. Otherwise work directly. Do not delegate or spend credits without authorization.',
+ 'Treat my answers below as design direction. Omitted details are open for proposals. Flag material conflicts, state reversible assumptions and ask only high-impact questions. Do not add systems just because they are common in this genre. Keep later ideas outside the first build. Use paid services only within a separately approved budget.')
+ groups.forEach(g=>{const qs=g.items.filter(f=>!['name','start'].includes(f[0])&&answer(f[0]));if(!qs.length)return
+ lines.push('','## '+g.name)
+ qs.forEach(([k,q])=>lines.push('','**'+q+'**','',answer(k)))})
+ return lines.join('\n')+'\n'
+}
+function download(data,filename,mime){
+ const a=el('a'),url=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'}))
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function slug(){return answer('name').replace(/[^\p{L}\p{N}]+/gu,'_').replace(/^_+|_+$/g,'').slice(0,58)||kind}
+function draft(){
+ const copy=new DOMParser().parseFromString(original,'text/html')
+ copy.getElementById('draft').textContent=JSON.stringify({values,active}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
+ download('<!doctype html>\n'+copy.documentElement.outerHTML,slug()+'_Draft.html','text/html')
+ dirty=false;note('Check your downloads for the editable HTML copy. Reopen that file to continue.')
+}
+function review(){
+ main.append(el('p','Save the Markdown file and attach it in your assistant’s chat for this game. Share any reference images separately. The preview includes your answers and handoff instructions. Blank questions and examples stay out.'))
+ const n=countAll(),info=el('div',n===0?'Your checklist is empty. Add at least one answer before exporting.':n+' '+(n===1?'answer':'answers')+' included. '+(answer('start')||'Your assistant will plan first and wait for approval')+'.','reviewinfo')
+ const preview=el('textarea');preview.id='review';preview.readOnly=true;preview.setAttribute('aria-label','Markdown preview');preview.value=brief()
+ const actions=el('div',null,'row')
+ if(n){
+ actions.append(btn('Save brief (.md)',()=>{download(brief(),slug()+'_Game_Brief.md','text/markdown');note('Check your downloads for the Markdown brief. Save an editable copy too if you want to return to this form.')},'primary'),
+ btn('Copy brief',async()=>{try{await navigator.clipboard.writeText(brief());note('Copied the brief. Paste it in your assistant’s chat.')}catch{preview.focus();preview.select();note('Brief selected. Press Ctrl+C or use Copy.')}}),btn('Print',()=>window.print()))
+ }else actions.append(btn('Go to essentials',()=>go(0),'primary'))
+ main.append(info,actions)
+ if(n)main.append(preview)
+ main.append(el('p','Save an editable copy to keep your answers in a new HTML file. Changes are not saved automatically.','micro'))
+ const nav=el('div',null,'next')
+ nav.append(btn('← Edit answers',()=>go(0)),btn('Save editable copy',draft),btn('Start a blank brief',reset,'plain'))
+ main.append(nav)
+}
+function reset(){
+ if(countAll()&&!confirm('Clear all answers in this window? This will discard unsaved changes. Saved files will stay on disk.'))return
+ values={};dirty=false;go(0)
+}
+window.addEventListener('beforeprint',()=>{
+ const paper=$('printable');paper.replaceChildren()
+ for(const part of brief().trim().split('\n\n')){
+  if(part.startsWith('# '))paper.append(el('h1',part.slice(2)))
+  else if(part.startsWith('## '))paper.append(el('h2',part.slice(3)))
+  else if(part.startsWith('**')&&part.endsWith('**')){
+   let section=el('section');section.append(el('strong',part.slice(2,-2)));paper.append(section)
+  }else if(paper.lastElementChild?.tagName==='SECTION'&&paper.lastElementChild.childNodes.length===1)paper.lastElementChild.append(el('div',part))
+  else paper.append(el('section',part.replaceAll('**','')))
+ }
+})
+$('save').onclick=draft;$('show').onclick=()=>go(last);$('reset').onclick=reset
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}})
+go(Math.min(last,init.active||0),false)
+</script>
+</body></html>

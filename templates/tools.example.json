@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "godot": {
+      "name": "Godot Engine",
+      "purpose": "Run and export a game",
+      "version": null,
+      "status": "not_checked",
+      "source_url": "https://godotengine.org/download/windows/",
+      "executable": "<TOOLKIT>\\Apps\\Godot\\<VERSION>\\<CONSOLE_EXE>",
+      "install_dir": "<TOOLKIT>\\Apps\\Godot\\<VERSION>",
+      "environment": "Windows, standard editor",
+      "client_or_mcp_alias": null,
+      "verified_invocation": null,
+      "test_result": null,
+      "date": null
+    },
+    "blender": {
+      "name": "Blender",
+      "purpose": "Create and export 3D assets",
+      "version": null,
+      "status": "not_checked",
+      "source_url": "https://www.blender.org/download/",
+      "executable": "<BLENDER_FOLDER>\\blender.exe",
+      "install_dir": "<BLENDER_FOLDER>",
+      "environment": "Bundled Python",
+      "client_or_mcp_alias": null,
+      "verified_invocation": null,
+      "test_result": null,
+      "date": null
+    },
+    "tripo": {
+      "name": "Tripo Studio MCP and skill",
+      "purpose": "Optional Studio connection",
+      "version": null,
+      "status": "skipped",
+      "source_url": "https://github.com/Tripo-Developer/Tripo-Studio-MCP",
+      "executable": null,
+      "install_dir": null,
+      "environment": null,
+      "client_or_mcp_alias": null,
+      "verified_invocation": null,
+      "test_result": null,
+      "date": null
+    }
+  }
+}
