@@ -204,6 +204,50 @@ Assert-KitTemplates $Templates
 
 **Before any model download**, check the publisher’s file list, terms and sizes. Model weights are trained model files. They can be bundled even in a portable app. The checked ComfyUI archive included six optional preview weights. Get explicit approval for the exact archive contents, download size and bundled weights, including their sizes, before downloading. If the contents or sizes are unknown or approval is missing, skip the download. Removing weights later cannot replace consent.
 
+### Local sound and music
+
+Skip this for a first game. It is a large optional download for people who want original sounds and music without an online service. Show the sizes and terms below, then wait for approval. Check current sizes with the publisher.
+
+**Sound effects.** Needs a working [portable ComfyUI](https://github.com/Comfy-Org/ComfyUI) and an NVIDIA card. The tested card had 8 GB.
+
+1. Download two files from [Comfy-Org/stable-audio-3](https://huggingface.co/Comfy-Org/stable-audio-3/tree/main). Compare each file's SHA-256 fingerprint with the one on its page.
+
+| File | Size | Goes in |
+| --- | --- | --- |
+| `checkpoints/stable_audio_3_small_sfx.safetensors` | 2.27 GB | `ComfyUI\models\checkpoints` |
+| `text_encoders/t5gemma_b_b_ul2.safetensors` | 1.19 GB | `ComfyUI\models\text_encoders` |
+
+2. Start ComfyUI on this PC only. Its usual address is `http://127.0.0.1:8188`.
+3. Write a `jobs.json` list and run the [sound maker script](scripts/sound/generate_sounds.py). It needs Python with no extra packages.
+
+```powershell
+python scripts\sound\generate_sounds.py out jobs.json
+```
+
+4. Play the results. Trim and level the chosen takes in Audacity or FFmpeg.
+
+Read the [Stability AI licence](https://stability.ai/license) before selling a game that uses these sounds. Commercial use requires registration, even when it is free.
+
+**A rough listener.** [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) can run [Qwen2.5-Omni](https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF), so an assistant can ask what a sound resembles. The tested files were `Qwen2.5-Omni-7B-Q4_K_M.gguf` (4.68 GB) and `mmproj-Qwen2.5-Omni-7B-Q8_0.gguf` (1.55 GB). Close ComfyUI first. Both do not fit on an 8 GB card. From the llama.cpp folder run
+
+```powershell
+.\llama-server.exe --offline -m "<MODEL_FOLDER>\Qwen2.5-Omni-7B-Q4_K_M.gguf" --mmproj "<MODEL_FOLDER>\mmproj-Qwen2.5-Omni-7B-Q8_0.gguf" -c 4096 -np 1 --host 127.0.0.1 --port 8080
+```
+
+Then, in another window at the kit folder, use the [listener script](scripts/sound/ask_listener.py) with a WAV file and a few choices. Treat its answers as hints.
+
+```powershell
+python scripts\sound\ask_listener.py clip.wav "paper page turning, wood knock, door closing"
+```
+
+**Recorded instruments.** Download [sfizz 1.2.3](https://github.com/sfztools/sfizz/releases/tag/1.2.3) and [VSCO 2 CE 1.1.0](https://github.com/sgossner/VSCO-2-CE/releases/tag/1.1.0) (2.3 GB). Neither publisher lists a fingerprint, so record your own. The assistant writes a MIDI file, then sfizz plays it with one instrument at a time.
+
+```powershell
+.\sfizz_render.exe --sfz "<INSTRUMENT>.sfz" --midi part.mid --wav part.wav --samplerate 48000 --use-eot
+```
+
+Mix the parts afterwards. Export music loops as Ogg for Godot and listen across the join.
+
 ### Skills and live connections
 
 A Model Context Protocol (MCP) connection lets a client call another program. Review [Codex skills](https://developers.openai.com/codex/skills/), [Claude skills](https://code.claude.com/docs/en/skills), [Codex MCP](https://developers.openai.com/codex/mcp/) or [Claude MCP](https://code.claude.com/docs/en/mcp) for the chosen client. Load specialist instructions on demand. Verify discovery and a harmless call from the actual session doing the work.

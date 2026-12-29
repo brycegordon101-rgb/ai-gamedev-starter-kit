@@ -43,6 +43,8 @@ Make small reversible assumptions explicit. Ask about decisions that materially 
 
 If several people or assistants are involved, divide only independent tasks. Give each a player-facing goal, inputs, files, constraints, acceptance check and expected return. Assign a single writer to each shared scene, import setting, project configuration, editable binary and live editor. Use separate working copies if changes could collide. One person or assistant integrates and retests the combined result. Avoid recursive delegation. Never silently change model, provider, reasoning setting or billing.
 
+For longer builds, freeze a playable version before large changes. Give each worker a written assignment that lists the files it owns. See [running several workers](setups/claude-and-codex.md#run-several-workers).
+
 Return changes, commands, observations, useful private images or replays, risks and reproduction steps. Review failures against the original request. Fix and repeat the affected checks.
 
 ### Spending and privacy
@@ -86,7 +88,7 @@ Make one example and verify the import before processing a batch. Keep a short a
 | Layered animation | Krita, psd-tools, optional Image-to-PSD, Godot Skeleton2D and AnimationPlayer. Frame By Plane can move layers at different speeds for depth. | Paint hidden areas that motion exposes. Check edges on dark and light backgrounds. Watch three cycles. Use Spine tools only with compatible licensed access. |
 | Local image processing | ComfyUI with compatible models. SAM can select areas. Qwen Image Layered can separate layers. | Check rights, memory needs, identity, hidden parts and unintended changes. Inspect each layer. |
 | 3D props and characters | Start with simple Blender shapes. Use Material Maker for textures and Rigify or an existing skeleton for motion. Use online generation only within the approved budget. | Compare proportions, outline, joints and materials against the reference under game lighting. |
-| Audio | Use original or cleared recordings. Edit in Audacity, create original music projects in LMMS and convert or inspect with FFmpeg and FFprobe. | Listen in game. Check mixer groups, loop seams, overlapping voices, volume controls and sample rights. |
+| Audio | Use original or cleared recordings. Edit in Audacity, create original music projects in LMMS and convert or inspect with FFmpeg and FFprobe. For local AI effects or recorded instruments see [sound and music](#sound-and-music). | Listen in game. Check mixer groups, loop seams, overlapping voices, volume controls and sample rights. |
 
 ### 3D files and motion
 
@@ -95,6 +97,18 @@ Keep editable Blender files outside the engine import tree when exporting explic
 Validate with the Khronos glTF Validator. Use glTF Transform on a copy only when it improves a measured target and the result still works. Attach behaviour and collisions to a separate parent or inherited scene so reimporting cannot erase them. Prefer reviewed Blender scripts. Live control belongs in an isolated trusted session.
 
 For loops, match pose and speed across the cut. Export unique frames without duplicating the endpoint. Check feet stay planted, hands touch the right objects, parts do not pass through each other and the motion reads at play speed. Keep the source rig, intermediate work and final export separate.
+
+### Sound and music
+
+Measurements can catch clipping, clicks and uneven loudness. They can't tell you whether a sound is pleasant. A person decides.
+
+1. **Pick with your ears.** Make several takes of one sound. Put them on a small local page with play buttons and choose before making the rest.
+2. **Describe the recording as well as the object.** For example “one soft paper page turn, close, dry, quiet room, no music”. Keep the description, length and seed so you can make it again.
+3. **Use small variations.** Repeated actions need three to six versions. Avoid playing the same one twice in a row. Buttons that are pressed often need short, soft sounds. A long hiss soon becomes tiring.
+4. **Listen to the whole mix.** Try rapid clicks, overlapping sounds, music under effects, muted sound and each volume slider.
+5. **For music, agree on one piece first.** Settle its mood and speed before scoring other rooms. A short shared melody can tie rooms together while the instruments and tempo change.
+
+Record the model, licence and any AI use for each file. See the [Steam content survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) before selling there.
 
 ### Asset records
 
@@ -130,6 +144,9 @@ These games grow resources over time, sometimes while closed.
 3. Test exact prices, insufficient funds, rising prices, rounding, bulk versus repeated buys, Buy Max, zero rates and huge values. Catch negative balances, overflow, invalid numbers and inconsistent units. Add a large-number system only when precision requires it.
 4. Define any offline cap and payout rate. Simulate no gap, a short gap, overnight, a long absence, clocks moving backwards, daylight-saving changes and rapid reopening. Save the payout and credited time together. Crashing or reloading must never pay twice. Show the calculation.
 5. Prestige means resetting progress for a lasting benefit. Preview gains and losses. Test cancellation, repeated clicks, saving and time to regain the old milestone. Compare strategies and measure time to the first decision, upgrades, automation and reset. Flag long waits or a single dominant choice. Play to judge pacing.
+6. Simulate different habits. Include someone who buys whatever is cheapest, a careful planner, someone who ignores the skill tree and someone who checks in twice a day. One “typical” player can hide a game that ends in half the intended time.
+7. Compare each upgrade's preview with the real rate after buying. A purchase should never look like a loss or cause one. Watch for bonuses that reset when the player buys something.
+8. Make every reset pay for at least one change the player notices within a minute. Show the reward, let them undo skill choices and tell them when they pass their old record.
 
 ### Deckbuilders
 
@@ -186,6 +203,9 @@ These are reading suggestions. You can use the ideas without installing more fra
 | Feel and balance | [Game feel](https://github.com/bgrenat/godot-game-dev-studio/blob/main/skills/gamedev-game-feel/SKILL.md) and [Claude Game Skills](https://github.com/Xyloforge/claude-game-skills) cover feedback, timing, readability and automated players. |
 | Map generation | [Roguelike Tutorials](https://rogueliketutorials.com/tutorials/tcod/v2/part-3/) and [Edgar.Godot](https://godotengine.org/asset-library/asset/5675) offer different ways to connect rooms. |
 | Idle economies | [nsgo-game](https://github.com/nsgo-dev/nsgo-game/blob/main/docs/public/en/idle.md) gives examples of clock changes, offline rewards, refills and large numbers. |
+| Prestige and skill trees | [Cookie Clicker](https://cookieclicker.wiki.gg/wiki/Prestige) lets some upgrades survive a reset. [Antimatter Dimensions](https://antimatter-dimensions.fandom.com/wiki/Guide) has active and idle paths plus challenges. Player views of [Digseum](https://gamerblurb.com/articles/review-digseum) and [Nodebuster](https://vaporlens.app/app/3107330/nodebuster.md) show what makes a reset feel worthwhile or dull. |
+| Sound and music | [ComfyUI](https://docs.comfy.org/) runs local sound models. The [SFZ format](https://sfzformat.com/) describes playable recorded instruments. |
+| Selling on Steam | The [Steam content survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) asks about AI-made content that ships with a game, including art and sound. |
 | Engine | [Godot demos](https://github.com/godotengine/godot-demo-projects), [command line and export](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html), [GUT commands](https://gut.readthedocs.io/en/latest/Command-Line.html), [version control](https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html) and [3D formats](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html). Match the docs to the project version. |
-| Assets and rights | [Kenney](https://kenney.nl/assets), [Poly Haven](https://polyhaven.com/), [Godot notices](https://godotengine.org/license/), [Tripo setup](https://github.com/Tripo-Developer/Tripo-Studio-MCP/blob/main/INSTALL.md), [Studio credits](https://www.tripo3d.ai/product-doc/studio/mcp/mcp-guide) and [Tripo terms](https://www.tripo3d.ai/terms). Check the specific pack and intended use. |
+| Assets and rights | [Kenney](https://kenney.nl/assets), [Poly Haven](https://polyhaven.com/), [Google Fonts](https://fonts.google.com/) (pixel fonts include [Jersey 10](https://fonts.google.com/specimen/Jersey+10) and [Jacquarda Bastarda 9](https://fonts.google.com/specimen/Jacquarda+Bastarda+9)), [Godot notices](https://godotengine.org/license/), [Tripo setup](https://github.com/Tripo-Developer/Tripo-Studio-MCP/blob/main/INSTALL.md), [Studio credits](https://www.tripo3d.ai/product-doc/studio/mcp/mcp-guide) and [Tripo terms](https://www.tripo3d.ai/terms). Check the specific pack and intended use. |
 | Avatar compatibility | [VRM overview](https://vrm.dev/en/vrm/vrm_features/), [VRM Add-on](https://vrm-addon-for-blender.info/en-us/), [VSeeFace](https://www.vseeface.icu/) and [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) help you choose an export and map expressions. |

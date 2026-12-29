@@ -14,6 +14,16 @@ Before the plan, [inspect existing instructions and propose one merge](../INSTAL
 
 If delegation is approved and fits the budget, ask Claude to assign Codex one harmless local file to read. Ask for its heading. Check that Codex did the read and verify the worker and reasoning setting if shown. For later assignments, include scope, files, constraints and a pass condition. Use direct Codex for approved installation outside the delegated workspace.
 
+## Run several workers
+
+This is optional and uses more of your plan. It helps with larger games once the design is agreed.
+
+- Write a short assignment file for each worker. Name the goal, the files it owns, the checks to run and the report you want. Two workers should never own the same file.
+- Start with two. Add another only when its work is ready and independent. Use a cheaper model for moving files, formatting and captures.
+- Ask Claude to rerun the tests and look at the pictures itself. A worker's report is not proof.
+- Codex workers run in a sandbox. Some programs and browser windows may not open there, so test those from Claude's session.
+- Archive finished worker chats and stop only helpers that no worker is using. See [known problems](../KNOWN_PROBLEMS.md#the-assistant-can-see-a-tool-but-cannot-use-it).
+
 ## Choose where the rules apply
 
 **Project only.** At the approved starter root, put one shared block in the file Codex reads. Use the first nonempty `AGENTS.override.md`, `AGENTS.md` or configured fallback, in that order. Default to `AGENTS.md` if none applies. Check what Claude already loads, including imports. Only if needed, add one import to the project’s `CLAUDE.md` pointing to the effective file, such as `@AGENTS.md` or `@AGENTS.override.md`. Preserve existing guidance. If the override contains Codex-only rules, propose one block per client in the files each reads. Keep any earlier imports intact.

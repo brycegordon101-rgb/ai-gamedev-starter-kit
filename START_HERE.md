@@ -25,7 +25,7 @@ Include one step in the plan to save a copy of the [kit ZIP](https://github.com/
 >
 > “Use the defaults” answers all three.
 
-For games use [Godot](https://godotengine.org/download/windows/) standard and matching export templates, the files that package a game. Add [Blender](https://www.blender.org/download/) for 3D. For assets only, choose one editor such as [Pixelorama](https://github.com/Orama-Interactive/Pixelorama/releases) for pixel art, [Inkscape](https://inkscape.org/release/) for icons, [Krita](https://krita.org/en/download/) for painting, Blender for models or [Audacity](https://github.com/audacity/audacity) for sound. Defer extras including Git.
+For games use [Godot](https://godotengine.org/download/windows/) standard and matching export templates, the files that package a game. Add [Blender](https://www.blender.org/download/) for 3D. For assets only, choose one editor such as [Pixelorama](https://github.com/Orama-Interactive/Pixelorama/releases) for pixel art, [Inkscape](https://inkscape.org/release/) for icons, [Krita](https://krita.org/en/download/) for painting, Blender for models or [Audacity](https://github.com/audacity/audacity) for sound. Defer extras including Git and the large [local sound tools](INSTALL.md#local-sound-and-music).
 
 ## 3. Give one plan and wait for one yes
 
