@@ -46,6 +46,24 @@ Version control saves a history of changes. A runtime runs code. An isolated env
 | [npm](https://github.com/npm/cli) to manage Node packages | Needed for npm installs | 12.2.0 | Version returned. | User copy took precedence over bundled 11.19.0. |
 | [npx](https://github.com/npm/cli) to run package commands | Optional | 12.2.0 | Version only. | No package ran in this check. Commands can download code. |
 
+## Game engines and frameworks
+
+Godot is the default engine for the kit's Windows setup and the one used in the example game. The following alternatives are useful starting points, but their installation, agent integrations and export workflows have not been tested by this kit. Check the publisher's requirements, licences and pricing before choosing. The planning briefs work with any engine.
+
+| Engine / framework | Good for | Official links | Kit status |
+| --- | --- | --- | --- |
+| Godot | 2D and 3D, indie and first games | [Download](https://godotengine.org/download/) · [Docs](https://docs.godotengine.org/) | Default; individual tool checks and example game |
+| Unity | 2D and 3D, a broad ecosystem | [Download](https://unity.com/download) · [Docs](https://docs.unity3d.com/) | Alternative, untested |
+| Unreal Engine | High-fidelity 3D | [Download](https://www.unrealengine.com/download) · [Docs](https://dev.epicgames.com/documentation/en-us/unreal-engine) | Alternative, untested |
+| Phaser | Browser-based 2D games in JavaScript or TypeScript | [Download](https://phaser.io/download) · [Docs](https://docs.phaser.io/) | Alternative, untested |
+| GameMaker | 2D indie games | [Website](https://gamemaker.io/) · [Manual](https://manual.gamemaker.io/) | Alternative, untested |
+| Ren'Py | Visual novels and narrative games | [Download](https://www.renpy.org/latest.html) · [Docs](https://www.renpy.org/doc/html/) | Alternative, untested |
+| Defold | Lightweight 2D and cross-platform games | [Download](https://defold.com/download/) · [Manuals](https://defold.com/manuals/introduction/) | Alternative, untested |
+| Bevy | Code-first game development in Rust | [Website](https://bevy.org/) · [Quick start](https://bevy.org/learn/quick-start/) | Alternative, untested |
+| HTML/CSS/JavaScript (no engine) | Small browser games and rapid prototypes | [MDN game development](https://developer.mozilla.org/en-US/docs/Games) | Alternative, untested |
+
+For an alternative, ask your assistant to inspect your existing installation and propose a custom setup using official documentation. It must not silently install Godot, use Godot-only tools, or claim another engine is supported. The general planning, testing and asset guidance in [WORKFLOW.md](WORKFLOW.md) still applies; adapt engine-specific steps. Community-tested setups and reports are welcome via [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Making and testing games
 
 GDScript is Godot’s scripting language. GUT stands for Godot Unit Test. A unit test checks one small behaviour. A linter finds likely mistakes without playing the game.

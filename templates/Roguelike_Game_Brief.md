@@ -14,6 +14,8 @@
 
 Follow my chosen assistant setup and project instructions. Use WORKFLOW.md and the private tool inventory if configured. Otherwise work directly. Do not delegate or spend credits without authorization.
 
+Honor the selected game engine. If it is undecided, custom but unspecified, unavailable, or conflicts with the existing project, confirm the choice before installing tools or building. Only use engine-specific instructions for the chosen engine.
+
 Only checked boxes count as selections. Unfilled answers are open for proposals.
 
 Treat my answers below as design direction. Omitted details are open for proposals. Flag material conflicts, state reversible assumptions and ask only high-impact questions. Do not add systems just because they are common in this genre. Keep later ideas outside the first build. Use paid services only within a separately approved budget.
@@ -27,6 +29,24 @@ Start here. A working title and rough ideas are enough. Skip any question you wa
 *Example — The Ninth Lantern*
 
 **Answer** ____________________
+
+### Which game engine will you use? (pick one)
+
+Choose an engine if you know. Godot is the kit’s default; other engines need their own setup. Leave blank to skip.
+
+- [ ] Godot
+- [ ] Unity
+- [ ] Unreal Engine
+- [ ] Phaser
+- [ ] GameMaker
+- [ ] Ren'Py
+- [ ] Defold
+- [ ] Bevy
+- [ ] HTML/CSS/JavaScript (no engine)
+- [ ] Not sure — help me choose
+- [ ] Other / custom
+
+**Other / custom engine name** ____________________
 
 ### What’s the game in one sentence?
 
@@ -422,11 +442,11 @@ Separate what matters now from what can wait. These are project-specific excepti
 
 ### Any engine, hardware or performance constraints?
 
-For existing work, include the project name and engine version. Leave blank to follow your usual setup.
+For existing work, include the project name and engine version. Leave blank to use the engine selection above or your usual setup.
 
 In the example, fps means frames per second.
 
-*Example — Use my default Godot setup. Aim for 60 fps at 1440p. Must also fit a 720p window.*
+*Example — Use the selected engine and version. Aim for 60 fps at 1440p. Must also fit a 720p window.*
 
 **Answer** ____________________
 

@@ -43,9 +43,13 @@ Setup itself costs nothing and the starter tools are free. Your Claude or Codex 
 
 [Download it free](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/releases/tag/false-catalogue-v0.9) (79 MB). It’s an early version, tested on one PC. You don’t need it to use the kit.
 
+## Choose your game engine
+
+Godot is the default for the kit’s Windows setup. The planning forms and general workflow can also be used with Unity, Unreal Engine, Phaser, GameMaker, Ren'Py, Defold, Bevy, browser projects or another engine. See the [game engine list and official links](TOOLS.md#game-engines-and-frameworks). Alternative engine installations and integrations are not tested by this kit; use a custom setup plan instead of the default Godot installation.
+
 ## After setup
 
-Describe your game in the chat, or fill in a form first. Both open in your browser, and every question is optional.
+Describe your game in the chat, or fill in a form first. Both open in your browser, and every question is optional. Choose your game engine in the essentials; your choice is included in the exported Markdown brief.
 
 - [Incremental or idle game form](https://brycegordon101-rgb.github.io/ai-gamedev-starter-kit/templates/Incremental_Game_Brief.html) for games where numbers grow over time.
 - [Roguelike form](https://brycegordon101-rgb.github.io/ai-gamedev-starter-kit/templates/Roguelike_Game_Brief.html) for games built around repeated attempts.
