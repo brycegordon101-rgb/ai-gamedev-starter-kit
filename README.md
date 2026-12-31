@@ -69,6 +69,7 @@ Follow [START_HERE.md](START_HERE.md). Read the actual file, not a web summary: 
 - [Tool list with links](TOOLS.md) and [known problems](KNOWN_PROBLEMS.md)
 - [Make sound effects and music on your own PC](INSTALL.md#local-sound-and-music) with free tools, plus [two small helper scripts](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/tree/main/scripts/sound)
 - Tips for [idle games and prestige](WORKFLOW.md#incremental-and-idle-games) and [sound and music](WORKFLOW.md#sound-and-music), learned from building a full game
+- [Start from references](WORKFLOW.md#start-from-references) so hands, animation, menus and effects are matched to real games instead of guessed
 - [Custom installation](INSTALL.md) and [the full workflow](WORKFLOW.md)
 - Setups for [Claude only](setups/claude-only.md), [Codex only](setups/codex-only.md) or [Claude and Codex together](setups/claude-and-codex.md)
 - Briefs as plain text for [incremental games](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Incremental_Game_Brief.md) and [roguelikes](https://github.com/brycegordon101-rgb/ai-gamedev-starter-kit/blob/main/templates/Roguelike_Game_Brief.md), or to download as [incremental](templates/Incremental_Game_Brief.html) and [roguelike](templates/Roguelike_Game_Brief.html) forms

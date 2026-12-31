@@ -32,8 +32,8 @@ Read the brief, project rules, design decisions and last handoff. Check version 
 | --- | --- | --- |
 | Advice or plan | Answer the question or outline the decisions. | The requested advice is clear. Leave files untouched. |
 | Fix, balance change or mod | Reproduce the problem in the existing game or host. | The fix works, the old failure has a repeatable test and saves still load. |
-| New game | Describe what a player does in the first minute. | The requested scope is playable and checked. |
-| Asset, animation, avatar or tool | Confirm the target format, size and destination. Make one sample. | It works in its destination and editable sources are available. Skip game stages. |
+| New game | Describe what a player does in the first minute. Ask for [references](#start-from-references). | The requested scope is playable and checked. |
+| Asset, animation, avatar or tool | Confirm the target format, size and destination. Ask for [references](#start-from-references). Make one sample. | It works in its destination and editable sources are available. Skip game stages. |
 
 Respect the engine chosen in the brief or existing project. If the choice is unresolved, propose an engine and confirm before changing tools or starting the build. For an alternative engine, use its official documentation and adapt tests, export steps and asset pipelines rather than assuming Godot commands apply. See [engine references](TOOLS.md#game-engines-and-frameworks).
 
@@ -47,6 +47,8 @@ If several people or assistants are involved, divide only independent tasks. Giv
 
 For longer builds, freeze a playable version before large changes. Give each worker a written assignment that lists the files it owns. See [running several workers](setups/claude-and-codex.md#run-several-workers).
 
+If the user is working on the same computer, keep assistants from taking over the mouse, keyboard or screen without permission. Give each background task a short plain name that says what it is doing. Follow the user's preference for progress updates.
+
 Return changes, commands, observations, useful private images or replays, risks and reproduction steps. Review failures against the original request. Fix and repeat the affected checks.
 
 ### Spending and privacy
@@ -57,6 +59,61 @@ For optional Tripo work, use the [Studio connection](https://github.com/Tripo-De
 
 One operator submits jobs. Check [Studio credit rules](https://www.tripo3d.ai/product-doc/studio/mcp/mcp-guide) and [terms](https://www.tripo3d.ai/terms), including visibility, first. Each step may cost credits. Examples include generating a model, changing its mesh (the 3D shape), adding textures (surface images), building a rig (pose controls) and adding motion. Keep task and asset references, costs and remaining allowance in a private record. After a timeout, check the original job before retrying. Keep developer billing separate.
 
+## Start from references
+
+An assistant working from its own taste tends to produce stiff hands, instant animations and menus that look like web pages. It can pass every automated check and still look wrong. Use released games as references for anything the player sees, hears or feels. That includes movement, animation, poses, camera, characters, maps, menus, on-screen information, effects, sound and colour.
+
+This applies to new games, new kinds of assets and visual redesigns. Skip it for bug fixes, rule changes and work that already has agreed references. Scale it to the project. A tiny game may need one reference and ten minutes.
+
+### 1. Ask the user first
+
+Before searching, check the brief and project files for references. If there are none, ask once and wait for the answer:
+
+> Do you have any references for how this should look, feel or sound? Games, videos, screenshots, art, music or your own sketches all help. Tell me what you like about each one and anything to avoid. If you don't have any, I can look for some and show you what I find.
+
+- **They have references.** Use those first. Ask what to take from each one if it isn't clear. Offer to search only for topics they don't cover, such as sound or menus.
+- **They have none, or ask you to choose.** Search for two to four released games per topic that suit the genre, camera and art style. Show a short list with a reason for each. Get the user's agreement before building from it.
+- **They want something original.** Respect that. Use references only for timing, readability and technique, or skip them if asked.
+
+Never search for or replace references silently. Don't ask again for each asset once the list is agreed. Ask again only when a new kind of work has no reference.
+
+### 2. Study them properly
+
+1. **Look at the real thing.** Prefer gameplay footage and screenshots to reviews and store pages. For motion, compare several frames of one action. If the assistant can't open videos or see images, say so and ask the user for screenshots or a description. Never describe footage from its title. Don't bypass sign-ins, paywalls or bot checks.
+2. **Ask three questions.** What does the game do? Why does it work? How is it made?
+3. **Write down targets.** Keep them in a short file such as `docs/references.md`. Useful targets include position and size as a share of the screen, duration in seconds, movement speed, dark and bright areas, main colours, text size and spacing. Label each one measured, documented or estimated. Measure your own game the same way to find the difference.
+4. **Keep references private.** Store captured images outside version control and out of the released game.
+
+### 3. Match, then compare
+
+1. **Make one sample.** Build one pose, animation, screen or sound. Give whoever builds it the actual reference images along with the written targets.
+2. **Put them side by side.** Compare at the same size, in the real game camera. Judge motion from frames at the same moments, and sound by listening. Check pose, proportion, timing, layout and mood.
+3. **List what still differs.** A fresh reviewer who hasn't seen the project is useful here. Passing tests alone does not finish visual work. The user has the final say.
+4. **Research when stuck.** If the target is clear but the method isn't, look for how others achieved that exact result with the available tools. Check tutorials, documentation, skills and add-ons. Try the best option on one sample. Ask before installing, downloading or paying for anything. Don't lower the target quietly.
+5. **Fix the cause.** Rebuild a weak sample rather than hiding the problem. Do this before making the rest of the set. Keep the parts the user already likes.
+
+Learn structure, timing and technique. Don't copy another work's art, characters, logos, music, sounds, lettering or text.
+
+### Questions for each topic
+
+| Topic | Compare with the reference |
+| --- | --- |
+| Movement and camera | Walk and run speed, time to start and stop, jump and slide length, field of view, camera sway |
+| Hands and held objects | Angle to the camera, how much arm shows, wrist bend, where fingers and palm really touch the object |
+| Animation | Wind-up, contact, overshoot and settle. Total duration. What moves first |
+| Characters and enemies | Outline at play distance, proportions, how they stand out from the background |
+| Menus and on-screen information | Share of the screen used, text size, spacing, how one item is marked as selected, what moves behind it |
+| Colour and light | Share of dark area, number of strong colours, which colours mean danger and reward |
+| Effects | Size, duration, shape changes, light on nearby surfaces, what stays behind |
+| Sound | Layers in one sound, number of variations, order of loudness, echo |
+
+Techniques that often help:
+
+- **Hands:** place the object first, then close each finger until its surface touches the object. Keep the wrist nearly straight and adjust the elbow or shoulder instead.
+- **Animation:** ease into a movement, overshoot slightly and settle. When handling an object, animate the object first and let the hand follow.
+- **Objects with moving parts:** build them from separate pieces with correct pivot points, so they can be animated and swapped.
+- **Colour:** a few strong colours stand out against darker, calmer areas. If everything is equally bright, nothing stands out.
+
 ## Build in playable stages
 
 A loop is the sequence of actions the player repeats. A build is a runnable copy of the game. Exporting packages it for use outside the editor. At each step, state the visible change and a way it might fail. Build the smallest complete change, run it, use the controls, inspect images and errors, fix and repeat.
@@ -65,7 +122,7 @@ A loop is the sequence of actions the player repeats. A build is a runnable copy
 | --- | --- | --- |
 | 1. Brief | Describe the player's role, main action, choices, loss, retry, controls, visual direction and one distinctive mechanic. Separate now, later and excluded ideas. | Can you describe the first minute and what might make it fail? |
 | 2. Prototype | One runnable scene with clear temporary shapes, input, consequences, an outcome and a restart. | Play a full loop without editor help. Test the riskiest assumption. |
-| 3. Look | One original style sheet, representative asset and polished screen. | Check shape, contrast, readable menus and motion through the game camera. Save a private reference frame. |
+| 3. Look | Agreed [references](#start-from-references), one original style sheet, representative asset and polished screen. | Compare with the references side by side. Check shape, contrast, readable menus and motion through the game camera. Save a private reference frame. |
 | 4. Playable slice | Finish one encounter, level or round with sound, feedback, rewards, menus and replay. | Run the export. Can a new player find the goal? Record confusion. |
 | 5. Expand | Add distinct choices, content and progression in small batches. Put tuning values in editable data. | Replay earlier tests after each batch. Measure balance. |
 | 6. Deliver | Package a clean build, controls, credits, known issues and repeatable export steps. | Launch separately. Try start, play, loss, restart, progress and exit where applicable. |
