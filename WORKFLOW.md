@@ -41,6 +41,19 @@ For a new PC game without an engine preference, suggested defaults are Godot 4 s
 
 Make small reversible assumptions explicit. Ask about decisions that materially change the idea, cost, rights or an irreversible action. Keep project decisions local. For a new game being built, record the brief, engine version, project-relative paths and commands in concise project instructions. Preserve existing instructions. A portable fallback can live in `docs/GAME_BASELINE.md`, referenced by `AGENTS.md` or `CLAUDE.md`. If both clients need the same guidance, check which file Codex reads, including overrides. Only add a Claude import if that file is not already loaded. Keep private paths and machine data out of shared files.
 
+### Match the process to the size
+
+Write a short project baseline from the brief. Cover the goal, genre, engine and version, platform, controls, target resolution and speed, look, main loop, budget, rights, tests and what finished means. Mark which points are decided and which are proposals. Don't change an established project to fit this document.
+
+| Size | Approach |
+| --- | --- |
+| Small fix, mod or asset | Reproduce the problem or make one sample. Edit only what's needed and test that feature. Skip unrelated stages. |
+| Prototype or game jam | One playable loop and one representative look. Prove the riskiest idea, export and improve. |
+| Full indie game | Milestones, one polished slice, content in batches, repeatable tests, speed targets and a release checklist. |
+| Long-lived or large game | Add technical and art baselines, versioned saves and assets, checks on every change and a plan for updates. |
+
+Before a new kind of work, run one small sample through every step, for example concept, 3D model, Blender, engine and export. Record time, cost, quality and problems. A tool guide is not proof that the steps work together on this PC.
+
 ### Coordinate only when needed
 
 If several people or assistants are involved, divide only independent tasks. Give each a player-facing goal, inputs, files, constraints, acceptance check and expected return. Assign a single writer to each shared scene, import setting, project configuration, editable binary and live editor. Use separate working copies if changes could collide. One person or assistant integrates and retests the combined result. Avoid recursive delegation. Never silently change model, provider, reasoning setting or billing.
@@ -50,6 +63,38 @@ For longer builds, freeze a playable version before large changes. Give each wor
 If the user is working on the same computer, keep assistants from taking over the mouse, keyboard or screen without permission. Give each background task a short plain name that says what it is doing. Follow the user's preference for progress updates.
 
 Return changes, commands, observations, useful private images or replays, risks and reproduction steps. Review failures against the original request. Fix and repeat the affected checks.
+
+With several assistants, one cycle looks like this:
+
+1. **Plan.** The director reads the brief and last handoff. It picks the next playable milestone, says what is out of scope and writes checks that can pass or fail.
+2. **Assign.** Give out only independent tasks. Name the inputs, reference images, owned files, tests and expected report. Use separate Git worktrees when files could collide.
+3. **Build.** Workers change and test their own part in the real project. They never buy, publish, install or widen the task on their own.
+4. **Combine.** One assistant joins the changes in a single copy, runs the affected tests and plays the result.
+5. **Review.** The director compares the evidence with the brief and asks for specific fixes. A second opinion from a different model helps at big milestones, not after every small edit.
+6. **Hand off.** Update the notes and choose the next task. The user decides anything that changes scope, rights, cost or creative direction.
+
+Match the assistant to the difficulty of the task, not the number of files. Use the strongest available model for complex gameplay, 3D and visual problems, a balanced one for everyday features and a light one for formatting and inventories. Move up when a task fails a meaningful check. Ask before changing an agreed model, provider or plan.
+
+### Find extra skills when needed
+
+A skill is a set of instructions, sometimes with scripts, that helps an assistant with specialist work. Use suitable installed skills first. Look for another only when a new kind of task needs it or the current method keeps failing.
+
+[Find Skills](https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md) is one optional way to search, also listed on [skills.sh](https://skills.sh/). Its command line tool needs Node.js 22.20 or newer. The first run downloads it, so get the user's permission before running these:
+
+```powershell
+npx skills find "Godot GDScript testing"
+npx skills find "Blender Python rigging"
+```
+
+Before adding any skill:
+
+1. **Need.** Name the task it improves. Check that it fits the engine version and doesn't repeat what is already installed.
+2. **Source.** Check the publisher, licence, version and recent upkeep. Stars and install counts are weak evidence.
+3. **Contents.** Read the whole `SKILL.md` and every script it uses, without running them. Reject anything that asks for passwords or keys, hides costs, uploads files or needs broad access without a good reason.
+4. **Permission.** Tell the user the benefit, risks and where it would be installed. Wait for a yes before installing, updating or removing it. Prefer this project only and a fixed version.
+5. **Test.** Try it on one small sample. Keep it only if the result is better.
+
+Loading this document never installs a skill.
 
 ### Spending and privacy
 
@@ -127,6 +172,14 @@ A loop is the sequence of actions the player repeats. A build is a runnable copy
 | 5. Expand | Add distinct choices, content and progression in small batches. Put tuning values in editable data. | Replay earlier tests after each batch. Measure balance. |
 | 6. Deliver | Package a clean build, controls, credits, known issues and repeatable export steps. | Launch separately. Try start, play, loss, restart, progress and exit where applicable. |
 
+At each milestone:
+
+- Play the combined game. Look at real screenshots and motion, not only test results.
+- Keep the last good playable build before big changes.
+- Update the next goal, risks, checks and what is out of scope.
+- Leave time for playtesting, joining work together and polish.
+- Rethink the tools only when something changes or keeps failing, such as a new platform, slower performance or unexpectedly costly assets.
+
 ## Engineering
 
 - Separate simulation (the rules that change game state) from drawing and sound. Map controls and tests to the same named actions. In Godot use InputMap for controls, small scenes for reusable parts, signals for events and typed Resources for data. Give shared state a clear start and end.
@@ -148,6 +201,25 @@ Make one example and verify the import before processing a batch. Keep a short a
 | Local image processing | ComfyUI with compatible models. SAM can select areas. Qwen Image Layered can separate layers. | Check rights, memory needs, identity, hidden parts and unintended changes. Inspect each layer. |
 | 3D props and characters | Start with simple Blender shapes. Use Material Maker for textures and Rigify or an existing skeleton for motion. Use online generation only within the approved budget. | Compare proportions, outline, joints and materials against the reference under game lighting. |
 | Audio | Use original or cleared recordings. Edit in Audacity, create original music projects in LMMS and convert or inspect with FFmpeg and FFprobe. For local AI effects or recorded instruments see [sound and music](#sound-and-music). | Listen in game. Check mixer groups, loop seams, overlapping voices, volume controls and sample rights. |
+
+### From concept to finished 3D asset
+
+Use Blender for buildings, simple props, collision shapes and anything repeatable. Online generation suits complex organic shapes such as characters and creatures, if a budget is approved. An attractive generated model is not automatically ready for a game.
+
+1. **Concept.** Settle the outline, proportions, scale, materials and camera distance from the agreed [references](#start-from-references). Approve one master design before variations. For complex characters, make matching front, side and back views.
+2. **One sample.** Make or generate a single model. Check the price first if it uses credits. After a timeout, look up the original job instead of paying twice.
+3. **Clean up.** In Blender, fix scale, direction, surface normals, texture coordinates, materials and mesh structure. Separate moving parts. Set detail limits from measured speed on the target PC. Render several angles and compare them with the approved design.
+4. **Rig and animate.** Try an existing skeleton, Rigify or an approved automatic rig for humanoids. Use custom bones for unusual creatures. [Mixamo](https://www.mixamo.com/) motion is an option if its current terms suit the project. Test bending at shoulders, elbows, hips, knees and hands. Name a separate clip for each action. Repair a bad animation instead of generating it again and again.
+5. **Bring into the engine.** Keep the editable source and export a tested game file. Check materials, scale, clips and speed through the game camera.
+6. **Review.** Look at turning views, key poses, game screenshots and a short recording. Passing an import check is not enough. The user judges the look. Record the source, rights, cost and known limits.
+
+For repeatable Blender work, use a reviewed script without opening a window. Save to a new file, never over the original. Set each variable to a checked local path first.
+
+```powershell
+& $Blender --background $SourceBlend --python-exit-code 1 --python $Script
+```
+
+Check the exit code, warnings and output, then look at a rendered preview. See [Blender’s scripting tips](https://docs.blender.org/api/main/info_tips_and_tricks.html).
 
 ### 3D files and motion
 
@@ -247,7 +319,15 @@ Check `$LASTEXITCODE` and messages after each command. Verify the discovered tes
 | Controls exercised | Give the input and state change. Say whether input was automated or human. |
 | Export played | Launch the packaged build outside the editor. Describe the interaction, outcome and who or what tested it. |
 
+A useful worker report is short. It names the goal, changed files, commands and results, what the player now sees, costs, limits and the next decision. Show before and after images for visual changes. For gameplay, include a seed or list of inputs that repeats the result. Tests without a window cannot prove that something looks, feels or sounds good.
+
 Keep a compact private record of the build, seed, inputs and helpful captures where appropriate. Mark skipped or blocked checks. Fix and rerun failures. At a substantial stopping point, update the existing handoff or `docs/HANDOFF.md`. Include current goal, what works, accepted creative choices, changed files, run, test and export instructions, reproducible issues, budget used and the next task. Keep it free of secrets. On return, compare it with the files and version control state.
+
+## After release
+
+For a game that will keep growing, keep the released build and its version, packaging steps, decisions, asset licences, save format notes and known issues. Make small updates that can be undone. Test old saves and normal play before each one. Try new tool or engine versions in a separate copy first. Keep editable sources. A passing local build is not permission to publish.
+
+Write down lessons that would help the next game, such as a reliable rigging script. Don't turn one project's choices into rules for every project.
 
 ## Workflow references
 
